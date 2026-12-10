@@ -5,7 +5,7 @@
  */
 export default function AppPromoSection() {
   return (
-    <section className="app-promo" aria-label="Off-White App">
+    <section className="app-promo reveal-on-scroll" aria-label="Off-White App" data-reveal>
       <div className="app-promo__inner">
         <div className="app-promo__qr">
           <img

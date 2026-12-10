@@ -44,7 +44,7 @@ export default function ProductCarousel({
   };
 
   return (
-    <section className="product-carousel-section" id={id} aria-label={ariaLabel}>
+    <section className="product-carousel-section reveal-on-scroll" id={id} aria-label={ariaLabel} data-reveal>
       <div className="carousel-wrapper">
         <button
           type="button"

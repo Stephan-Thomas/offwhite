@@ -61,10 +61,42 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
-  const toggleWishlist = (productId) => {
-    setWishlist((prev) =>
-      prev.includes(productId) ? prev.filter((id) => id !== productId) : [...prev, productId]
+  // Lock body scroll when any overlay/drawer/modal is open
+  useEffect(() => {
+    const locked = !!activeDrawer || searchOpen || promoModalOpen || accountModalOpen || !!quickViewProduct;
+    document.body.style.overflow = locked ? 'hidden' : '';
+    return () => { document.body.style.overflow = ''; };
+  }, [activeDrawer, searchOpen, promoModalOpen, accountModalOpen, quickViewProduct]);
+
+  // Scroll-reveal animations
+  useEffect(() => {
+    const els = Array.from(document.querySelectorAll('[data-reveal]'));
+    if (!('IntersectionObserver' in window)) {
+      els.forEach((el) => el.classList.add('is-visible'));
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -6% 0px' }
     );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+
+  const toggleWishlist = (productId) => {
+    setWishlist((prev) => {
+      const exists = prev.includes(productId);
+      return exists ? prev.filter((id) => id !== productId) : [...prev, productId];
+    });
+    // Toggle wishlist sidebar so the heart action always gives visible feedback
+    setActiveDrawer((d) => (d === 'wishlist' ? null : 'wishlist'));
   };
 
   const addToBag = (productId, size) => {
@@ -100,10 +132,10 @@ export default function App() {
         onDismissPromo={() => setPromoDismissed(true)}
         onOpenPromoModal={() => setPromoModalOpen(true)}
         onOpenSearch={() => setSearchOpen(true)}
-        onOpenWishlist={() => setActiveDrawer('wishlist')}
+        onOpenWishlist={() => setActiveDrawer((d) => (d === 'wishlist' ? null : 'wishlist'))}
         onOpenAccount={() => setAccountModalOpen(true)}
-        onOpenBag={() => setActiveDrawer('bag')}
-        onOpenMobileMenu={() => setActiveDrawer('mobile')}
+        onOpenBag={() => setActiveDrawer((d) => (d === 'bag' ? null : 'bag'))}
+        onOpenMobileMenu={() => setActiveDrawer((d) => (d === 'mobile' ? null : 'mobile'))}
         wishlistCount={wishlist.length}
         bagCount={bagCount}
       />

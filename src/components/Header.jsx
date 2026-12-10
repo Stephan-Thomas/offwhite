@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ANNOUNCEMENTS, FALLBACK_SVG, MEGA_MENUS, NAV_ITEMS } from '../data/catalog.js';
 import { ChevronIcon, CloseIcon, HeartIcon, SearchIcon } from './Icons.jsx';
 
@@ -19,6 +19,22 @@ export default function Header({
 }) {
   const [promoIndex, setPromoIndex] = useState(0);
   const [activeMenu, setActiveMenu] = useState(null);
+  const [hidden, setHidden] = useState(false);
+  const lastScrollY = useRef(0);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const y = window.scrollY || 0;
+      const delta = y - lastScrollY.current;
+      // hide when scrolling down past header, show when scrolling up
+      if (Math.abs(delta) > 6) {
+        setHidden(delta > 0 && y > 120);
+        lastScrollY.current = y;
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     if (promoDismissed) return undefined;
@@ -33,7 +49,7 @@ export default function Header({
   return (
     <>
       <header
-        className={`site-header ${promoDismissed ? 'promo-dismissed' : ''}`}
+        className={`site-header ${promoDismissed ? 'promo-dismissed' : ''} ${hidden ? 'is-hidden' : ''}`}
         onMouseLeave={() => setActiveMenu(null)}
       >
         {/* Top Announcement Bar */}

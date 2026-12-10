@@ -5,7 +5,7 @@ import { FALLBACK_SVG } from '../data/catalog.js';
  */
 export function FullHero({ id, variantClass = '', img, alt, href, ctas, ctaPosition = 'mid' }) {
   return (
-    <section className={`hero-full ${variantClass}`} id={id}>
+    <section className={`hero-full ${variantClass} reveal-on-scroll`} id={id} data-reveal>
       <a href={href} className="hero-full__media-link" aria-label={alt}>
         <img
           src={img}
@@ -32,7 +32,7 @@ export function FullHero({ id, variantClass = '', img, alt, href, ctas, ctaPosit
  */
 export function DoubleHero({ id, tall = false, panels }) {
   return (
-    <section className={`double-hero ${tall ? 'double-hero--tall' : ''}`} id={id}>
+    <section className={`double-hero ${tall ? 'double-hero--tall' : ''} reveal-on-scroll`} id={id} data-reveal>
       {panels.map((panel) => (
         <article key={panel.ctaLabel} className="double-hero__panel">
           <a href={panel.href} className="double-hero__img-link">

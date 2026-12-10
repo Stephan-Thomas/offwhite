@@ -19,7 +19,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="site-footer">
+    <footer className="site-footer reveal-on-scroll" data-reveal>
       {/* Newsletter Section */}
       <div className="footer-newsletter">
         <h2 className="footer-newsletter__title">JOIN THE OFF-WHITE™ COMMUNITY</h2>
