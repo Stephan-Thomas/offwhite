@@ -57,7 +57,13 @@ export default function App() {
   const [promoApplied, setPromoApplied] = useState(false);
   const [orders, setOrders] = useState(() => loadStoredArray('ow_orders'));
   const [products, setProducts] = useState(() => loadStored('ow_products', ALL_PRODUCTS));
-  const [settings, setSettings] = useState(() => ({ ...DEFAULT_SETTINGS, ...loadStored('ow_settings', DEFAULT_SETTINGS) }));
+  const [settings, setSettings] = useState(() => {
+    const stored = loadStored('ow_settings', {});
+    const merged = { ...DEFAULT_SETTINGS, ...(stored && typeof stored === 'object' ? stored : {}) };
+    // If no custom logo was saved, use the bundled default logo
+    if (!merged.logoDataUrl) merged.logoDataUrl = DEFAULT_SETTINGS.logoDataUrl;
+    return merged;
+  });
 
   const [activeDrawer, setActiveDrawer] = useState(null); // 'bag' | 'wishlist' | 'mobile' | null
   const [searchOpen, setSearchOpen] = useState(false);

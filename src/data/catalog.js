@@ -259,7 +259,7 @@ export const DEFAULT_SETTINGS = {
   expressShipping: 25,
   announcement: 'SALE: UP TO 35% OFF SELECTED ITEMS + EXTRA 20% OFF WITH CODE OWEXTRA20 AT CHECKOUT',
   heroCta: '"SNEAKERS" C/O SCOTT "KID CUDI" MESCUDI',
-  logoDataUrl: '',
+  logoDataUrl: '/fdee-logo-cropped.png',
 };
 
 export const MEGA_MENUS = {
