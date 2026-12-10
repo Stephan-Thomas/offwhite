@@ -5,7 +5,7 @@ import { ChevronIcon } from './Icons.jsx';
 /**
  * Footer featuring newsletter signup, navigation columns, locale selector, socials, and legal strip.
  */
-export default function Footer() {
+export default function Footer({ settings }) {
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState('');
   const [countryIndex, setCountryIndex] = useState(0);
@@ -14,17 +14,19 @@ export default function Footer() {
     e.preventDefault();
     const trimmed = email.trim();
     if (!trimmed) return;
-    setStatus(`THANK YOU — ${trimmed.toUpperCase()} HAS BEEN SUBSCRIBED.`);
+    setStatus(`THANK YOU ? ${trimmed.toUpperCase()} HAS BEEN SUBSCRIBED.`);
     setEmail('');
   };
+
+  const brand = settings?.brandName || 'FDEE';
 
   return (
     <footer className="site-footer reveal-on-scroll" data-reveal>
       {/* Newsletter Section */}
       <div className="footer-newsletter">
-        <h2 className="footer-newsletter__title">JOIN THE OFF-WHITE™ COMMUNITY</h2>
+        <h2 className="footer-newsletter__title">JOIN THE {brand} COMMUNITY</h2>
         <p className="footer-newsletter__subtitle">
-          Join our mailing list and enjoy 10% off your first order. Stay up to date with Off-White's
+          Join our mailing list and enjoy 10% off your first order. Stay up to date with {brand}&apos;s
           new arrivals, promotions and events.
         </p>
         <form className="footer-newsletter__form" onSubmit={handleSubmit}>
@@ -50,10 +52,10 @@ export default function Footer() {
       <div className="footer-columns">
         <div className="footer-col footer-col--brand">
           <div className="footer-brand-wordmark">
-            Off-White<sup>™</sup>
+            {settings?.logoDataUrl ? <img src={settings.logoDataUrl} alt={brand} className="footer-brand-logo" /> : brand}
           </div>
           <p className="footer-legal-note">
-            Off-White™ and L/AB c/o Off-White™ are trademarks owned by Off-White LLC.
+            {brand} and L/AB c/o {brand} are trademarks owned by {brand} LLC.
           </p>
           <p className="footer-legal-note">
             This website is independently operated by The Level S.r.l, and the seller of record for
@@ -208,7 +210,7 @@ export default function Footer() {
 
       {/* Bottom Copyright Strip */}
       <div className="footer-bottom">
-        <span>© 2026 Off White™</span>
+        <span>? 2026 {brand}</span>
         <span>
           Licensee: Progetto 17 S.r.l. Registered Office: Piazza Arcole, 4 - 20143 Milano, Italy.
           Company Registration Number: 12228160961

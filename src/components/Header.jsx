@@ -3,7 +3,7 @@ import { ANNOUNCEMENTS, FALLBACK_SVG, MEGA_MENUS, NAV_ITEMS } from '../data/cata
 import { ChevronIcon, CloseIcon, HeartIcon, SearchIcon } from './Icons.jsx';
 
 /**
- * Fixed Off-White™ site header with rotational announcement bar, primary nav, and mega-menu.
+ * Fixed FDEE™ site header with rotational announcement bar, primary nav, and mega-menu.
  */
 export default function Header({
   promoDismissed,
@@ -16,6 +16,7 @@ export default function Header({
   onOpenMobileMenu,
   wishlistCount,
   bagCount,
+  settings,
 }) {
   const [promoIndex, setPromoIndex] = useState(0);
   const [activeMenu, setActiveMenu] = useState(null);
@@ -66,7 +67,7 @@ export default function Header({
           </button>
 
           <button type="button" className="promo-bar__text" onClick={onOpenPromoModal}>
-            {ANNOUNCEMENTS[promoIndex]}
+            {settings?.announcement || ANNOUNCEMENTS[promoIndex]}
           </button>
 
           <button
@@ -104,15 +105,15 @@ export default function Header({
               </svg>
             </button>
 
-            <a href="#/" className="brand-logo" aria-label="Off-White Home">
+            <a href="#/" className="brand-logo" aria-label="FDEE Home">
               <span className="brand-logo__wordmark">
-                Off-White<sup>™</sup>
+                FDEE<sup>™</sup>
               </span>
             </a>
 
-            <a href="#/catalogue?category=lab" className="lab-logo" aria-label="L/AB c/o Off-White">
+            <a href="#/catalogue?category=lab" className="lab-logo" aria-label="L/AB c/o FDEE">
               <span className="lab-logo__main">L/AB</span>
-              <span className="lab-logo__sub">c/o Off-White™</span>
+              <span className="lab-logo__sub">c/o FDEE™</span>
             </a>
           </div>
 

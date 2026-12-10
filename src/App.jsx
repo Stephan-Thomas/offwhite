@@ -16,7 +16,7 @@ import AppPromoSection from './components/AppPromoSection.jsx';
 import AdminPage from './pages/AdminPage.jsx';
 import CataloguePage from './pages/CataloguePage.jsx';
 import CheckoutPage from './pages/CheckoutPage.jsx';
-import { ALL_PRODUCTS, PRODUCTS_C1, PRODUCTS_C2 } from './data/catalog.js';
+import { ALL_PRODUCTS, PRODUCTS_C1, PRODUCTS_C2, DEFAULT_SETTINGS } from './data/catalog.js';
 
 function getRoute() {
   const h = window.location.hash || '#/';
@@ -24,6 +24,17 @@ function getRoute() {
   const path = pathPart || '/';
   const params = new URLSearchParams(queryPart || '');
   return { path, params };
+}
+
+function loadStored(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    if (!raw) return fallback;
+    const parsed = JSON.parse(raw);
+    return parsed ?? fallback;
+  } catch {
+    return fallback;
+  }
 }
 
 function loadStoredArray(key) {
@@ -36,7 +47,7 @@ function loadStoredArray(key) {
 }
 
 /**
- * Root Off-White™ React storefront application.
+ * Root FDEE™ React storefront application.
  */
 export default function App() {
   const [route, setRoute] = useState(getRoute());
@@ -45,6 +56,8 @@ export default function App() {
   const [bag, setBag] = useState(() => loadStoredArray('ow_bag'));
   const [promoApplied, setPromoApplied] = useState(false);
   const [orders, setOrders] = useState(() => loadStoredArray('ow_orders'));
+  const [products, setProducts] = useState(() => loadStored('ow_products', ALL_PRODUCTS));
+  const [settings, setSettings] = useState(() => ({ ...DEFAULT_SETTINGS, ...loadStored('ow_settings', DEFAULT_SETTINGS) }));
 
   const [activeDrawer, setActiveDrawer] = useState(null); // 'bag' | 'wishlist' | 'mobile' | null
   const [searchOpen, setSearchOpen] = useState(false);
@@ -63,6 +76,14 @@ export default function App() {
   useEffect(() => {
     localStorage.setItem('ow_orders', JSON.stringify(orders));
   }, [orders]);
+
+  useEffect(() => {
+    localStorage.setItem('ow_products', JSON.stringify(products));
+  }, [products]);
+
+  useEffect(() => {
+    localStorage.setItem('ow_settings', JSON.stringify(settings));
+  }, [settings]);
 
   useEffect(() => {
     const onHash = () => setRoute(getRoute());
@@ -132,7 +153,7 @@ export default function App() {
   };
 
   const addToBag = (productId, size) => {
-    const product = ALL_PRODUCTS.find((p) => p.id === productId);
+    const product = products.find((p) => p.id === productId);
     if (!product || product.soldOut) return;
     setBag((prev) => {
       const idx = prev.findIndex((item) => item.id === productId && item.size === size);
@@ -141,6 +162,51 @@ export default function App() {
     });
     setQuickViewProduct(null);
     setActiveDrawer('bag');
+  };
+
+  // ---- Admin actions (local demo, no backend) ----
+  const upsertProduct = (product) => {
+    setProducts((prev) => {
+      const idx = prev.findIndex((p) => p.id === product.id);
+      if (idx === -1) return [product, ...prev];
+      return prev.map((p) => (p.id === product.id ? { ...p, ...product } : p));
+    });
+  };
+  const deleteProduct = (productId) => {
+    setProducts((prev) => prev.filter((p) => p.id !== productId));
+    setWishlist((prev) => prev.filter((id) => id !== productId));
+    setBag((prev) => prev.filter((item) => item.id !== productId));
+  };
+  const toggleSoldOut = (productId) => {
+    setProducts((prev) => prev.map((p) => p.id === productId ? { ...p, soldOut: !p.soldOut } : p));
+  };
+  const resetProducts = () => {
+    setProducts(ALL_PRODUCTS);
+  };
+  const updateOrderStatus = (orderId, status) => {
+    setOrders((prev) => prev.map((o) => o.id === orderId ? { ...o, status } : o));
+  };
+  const deleteOrder = (orderId) => {
+    setOrders((prev) => prev.filter((o) => o.id !== orderId));
+  };
+  const exportAdminData = () => {
+    const payload = { exportedAt: new Date().toISOString(), settings, products, orders, wishlist, bag };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'fdee-admin-export.json';
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+  const importAdminData = async (file) => {
+    const text = await file.text();
+    const data = JSON.parse(text);
+    if (Array.isArray(data.products)) setProducts(data.products);
+    if (Array.isArray(data.orders)) setOrders(data.orders);
+    if (Array.isArray(data.wishlist)) setWishlist(data.wishlist);
+    if (Array.isArray(data.bag)) setBag(data.bag);
+    if (data.settings && typeof data.settings === 'object') setSettings((s) => ({ ...s, ...data.settings }));
   };
 
   const updateBagQty = (idx, delta) => {
@@ -180,6 +246,7 @@ export default function App() {
         onOpenMobileMenu={() => setActiveDrawer((d) => (d === 'mobile' ? null : 'mobile'))}
         wishlistCount={wishlist.length}
         bagCount={bagCount}
+        settings={settings}
       />
 
       <main id="top" className={`page-main ${promoDismissed ? 'page-main--promo-dismissed' : ''}`}>
@@ -189,17 +256,17 @@ export default function App() {
         <FullHero
           id="scott-mescudi"
           img="https://assets.contentsvc.com/offwhite/sha256/a3cfd27a46d601626b78dc9713b8f581386d17eecf3e22a5725eafa6b7090ec2/Nuovo_progetto_20261201T155629382.jpg?w=1600&h=750&fm=avif"
-          alt="Scott Kid Cudi Mescudi wearing Off-White 10x10 OOO Off Patch Sneakers"
+          alt="Scott Kid Cudi Mescudi wearing FDEE 10x10 OOO Off Patch Sneakers"
           href="#/catalogue?collection=10x10"
           ctaPosition="mid"
-          ctas={[{ label: '"SNEAKERS" C/O SCOTT "KID CUDI" MESCUDI', href: '#/catalogue?collection=10x10', animated: true }]}
+          ctas={[{ label: settings.heroCta || '"SNEAKERS" C/O SCOTT "KID CUDI" MESCUDI', href: '#/catalogue?collection=10x10', animated: true }]}
         />
 
         {/* Section 2: 10X10 Product Carousel */}
         <ProductCarousel
           id="carousel-10x10"
           ariaLabel="10X10 Scott Mescudi Collection"
-          products={PRODUCTS_C1}
+          products={products.filter((p) => /10x10|scott mescudi/i.test((p.badge||'') + ' ' + p.title)).slice(0, 8) || []}
           wishlist={wishlist}
           onToggleWishlist={toggleWishlist}
           onQuickView={setQuickViewProduct}
@@ -210,7 +277,7 @@ export default function App() {
           id="gifting"
           variantClass="hero-full--gifting"
           img="https://videodelivery.net/6320850f087f29caf93033826703465a/thumbnails/thumbnail.jpg?width=1600"
-          alt="Off-White Holiday Gifting Artwork"
+          alt="FDEE Holiday Gifting Artwork"
           href="#carousel-eyewear"
           ctaPosition="bottom"
           ctas={[
@@ -242,28 +309,28 @@ export default function App() {
         <ProductCarousel
           id="carousel-eyewear"
           ariaLabel="Eyewear and Fine Jewellery"
-          products={PRODUCTS_C2}
+          products={products.filter((p) => /eyewear|sunglasses|jewellery|jewelry|ring|necklace|bracelet/i.test((p.category||'') + ' ' + p.title + ' ' + (p.badge||''))).slice(0, 8)}
           wishlist={wishlist}
           onToggleWishlist={toggleWishlist}
           onQuickView={setQuickViewProduct}
         />
 
-        {/* Section 6: Double Hero - L/AB c/o Off-White */}
+        {/* Section 6: Double Hero - L/AB c/o FDEE */}
         <DoubleHero
           id="lab-section"
           tall
           panels={[
             {
               img: 'https://assets.contentsvc.com/offwhite/sha256/8b6f26848daa96de0156627b74f66d1864f19075afce65e6df66565a49b99d90/Nuovo_progetto_20261022T112400497.jpg?w=864&h=1080&fm=avif',
-              alt: 'Shop L/AB c/o Off-White Men',
+              alt: 'Shop L/AB c/o FDEE Men',
               href: '#carousel-10x10',
-              ctaLabel: 'SHOP L/AB C/O OFF-WHITE™ MEN',
+              ctaLabel: 'SHOP L/AB C/O FDEE™ MEN',
             },
             {
               img: 'https://assets.contentsvc.com/offwhite/sha256/2fcb33d0aabab16047043b6a2e2e231f2e7ad876e670f43ea022de48b4f8841b/Nuovo_progetto_20261022T112429229.jpg?w=864&h=1080&fm=avif',
-              alt: 'Shop L/AB c/o Off-White Women',
+              alt: 'Shop L/AB c/o FDEE Women',
               href: '#carousel-eyewear',
-              ctaLabel: 'SHOP L/AB C/O OFF-WHITE™ WOMEN',
+              ctaLabel: 'SHOP L/AB C/O FDEE™ WOMEN',
             },
           ]}
         />
@@ -294,44 +361,62 @@ export default function App() {
         ) : page === 'catalogue' ? (
           <CataloguePage
             route={route}
+            products={products}
             wishlist={wishlist}
             onToggleWishlist={toggleWishlist}
             onQuickView={setQuickViewProduct}
             onAddToBag={addToBag}
+            settings={settings}
           />
         ) : page === 'checkout' ? (
           <CheckoutPage
             bag={bag}
+            products={products}
             promoApplied={promoApplied}
             onApplyPromo={setPromoApplied}
             onUpdateQty={updateBagQty}
             onRemoveItem={removeBagItem}
             onPlaceOrder={placeOrder}
             onClearBag={clearBag}
+            settings={settings}
           />
         ) : page === 'admin' ? (
           <AdminPage
             bag={bag}
             wishlist={wishlist}
             orders={orders}
+            products={products}
+            settings={settings}
             promoApplied={promoApplied}
+            onUpsertProduct={upsertProduct}
+            onDeleteProduct={deleteProduct}
+            onToggleSoldOut={toggleSoldOut}
+            onResetProducts={resetProducts}
+            onUpdateOrderStatus={updateOrderStatus}
+            onDeleteOrder={deleteOrder}
+            onUpdateSettings={(patch) => setSettings((prev) => ({ ...prev, ...patch }))}
+            onExportData={exportAdminData}
+            onImportData={importAdminData}
           />
         ) : (
           <CataloguePage
             route={{ path: '/catalogue', params: new URLSearchParams() }}
+            products={products}
             wishlist={wishlist}
             onToggleWishlist={toggleWishlist}
             onQuickView={setQuickViewProduct}
             onAddToBag={addToBag}
+            settings={settings}
           />
         )}
       </main>
 
-      <Footer />
+      <Footer settings={settings} />
 
       <SearchOverlay
         isOpen={searchOpen}
         onClose={() => setSearchOpen(false)}
+        products={products}
         wishlist={wishlist}
         onToggleWishlist={toggleWishlist}
         onQuickView={setQuickViewProduct}
@@ -345,16 +430,19 @@ export default function App() {
         isOpen={activeDrawer === 'bag'}
         onClose={() => setActiveDrawer(null)}
         bag={bag}
+        products={products}
         onUpdateQty={updateBagQty}
         onRemoveItem={removeBagItem}
         promoApplied={promoApplied}
         onApplyPromo={setPromoApplied}
+        settings={settings}
       />
 
       <WishlistDrawer
         isOpen={activeDrawer === 'wishlist'}
         onClose={() => setActiveDrawer(null)}
         wishlist={wishlist}
+        products={products}
         onToggleWishlist={toggleWishlist}
         onAddToBag={addToBag}
       />

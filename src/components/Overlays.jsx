@@ -6,7 +6,7 @@ import ProductCard from './ProductCard.jsx';
 /**
  * Full-screen product search overlay.
  */
-export function SearchOverlay({ isOpen, onClose, wishlist, onToggleWishlist, onQuickView }) {
+export function SearchOverlay({ isOpen, onClose, products = ALL_PRODUCTS, wishlist, onToggleWishlist, onQuickView }) {
   const [query, setQuery] = useState('');
   const inputRef = useRef(null);
 
@@ -20,13 +20,13 @@ export function SearchOverlay({ isOpen, onClose, wishlist, onToggleWishlist, onQ
 
   const q = query.trim().toLowerCase();
   const matches = q
-    ? ALL_PRODUCTS.filter(
+    ? products.filter(
         (p) =>
-          p.title.toLowerCase().includes(q) ||
-          p.colorway.toLowerCase().includes(q) ||
-          p.badge.toLowerCase().includes(q)
+          (p.title || '').toLowerCase().includes(q) ||
+          (p.colorway || '').toLowerCase().includes(q) ||
+          (p.badge || '').toLowerCase().includes(q)
       )
-    : ALL_PRODUCTS;
+    : products;
 
   return (
     <div className="search-overlay" role="dialog" aria-modal="true" aria-label="Search products">
@@ -38,7 +38,7 @@ export function SearchOverlay({ isOpen, onClose, wishlist, onToggleWishlist, onQ
             type="text"
             className="search-overlay__input"
             placeholder="SEARCH"
-            aria-label="Search Off-White products"
+            aria-label="Search FDEE products"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
@@ -76,20 +76,22 @@ export function BagDrawer({
   isOpen,
   onClose,
   bag,
+  products = ALL_PRODUCTS,
   onUpdateQty,
   onRemoveItem,
   promoApplied,
   onApplyPromo,
+  settings,
 }) {
-  const [promoInput, setPromoInput] = useState(promoApplied ? 'OWEXTRA20' : '');
+  const [promoInput, setPromoInput] = useState(promoApplied ? (settings?.promoCode || 'OWEXTRA20') : '');
   const [checkoutNotice, setCheckoutNotice] = useState(false);
 
   const totalCount = bag.reduce((sum, item) => sum + item.qty, 0);
   const subtotal = bag.reduce((sum, item) => {
-    const product = ALL_PRODUCTS.find((p) => p.id === item.id);
-    return product ? sum + product.price * item.qty : sum;
+    const product = products.find((p) => p.id === item.id);
+    return product ? sum + Number(product.price || 0) * item.qty : sum;
   }, 0);
-  const discount = promoApplied ? Math.round(subtotal * 0.2) : 0;
+  const discount = promoApplied ? Math.round(subtotal * ((Number(settings?.promoDiscountPercent ?? 20)) / 100)) : 0;
   const total = subtotal - discount;
 
   return (
@@ -110,7 +112,7 @@ export function BagDrawer({
           <p>YOUR SHOPPING BAG IS EMPTY.</p>
         ) : (
           bag.map((item, idx) => {
-            const product = ALL_PRODUCTS.find((p) => p.id === item.id);
+            const product = products.find((p) => p.id === item.id);
             if (!product) return null;
             return (
               <div key={`${item.id}-${item.size}`} className="bag-item">
@@ -165,13 +167,13 @@ export function BagDrawer({
             className="bag-promo-form"
             onSubmit={(e) => {
               e.preventDefault();
-              onApplyPromo(promoInput.trim().toUpperCase() === 'OWEXTRA20');
+              onApplyPromo(promoInput.trim().toUpperCase() === String(settings?.promoCode || 'OWEXTRA20').toUpperCase());
             }}
           >
             <input
               type="text"
               className="bag-promo-input"
-              placeholder="PROMO CODE (OWEXTRA20)"
+              placeholder={`PROMO CODE (${settings?.promoCode || 'OWEXTRA20'})`}
               value={promoInput}
               onChange={(e) => setPromoInput(e.target.value)}
             />
@@ -206,7 +208,7 @@ export function BagDrawer({
 /**
  * Slide-over wishlist drawer.
  */
-export function WishlistDrawer({ isOpen, onClose, wishlist, onToggleWishlist, onAddToBag }) {
+export function WishlistDrawer({ isOpen, onClose, wishlist, products = ALL_PRODUCTS, onToggleWishlist, onAddToBag }) {
   return (
     <aside
       className={`drawer ${isOpen ? 'is-open' : ''}`}
@@ -224,7 +226,7 @@ export function WishlistDrawer({ isOpen, onClose, wishlist, onToggleWishlist, on
           <p>NO ITEMS SAVED TO YOUR WISHLIST YET.</p>
         ) : (
           wishlist.map((id) => {
-            const product = ALL_PRODUCTS.find((p) => p.id === id);
+            const product = products.find((p) => p.id === id);
             if (!product) return null;
             return (
               <div key={id} className="bag-item">
@@ -340,7 +342,7 @@ export function ProductQuickViewModal({ product, onClose, onAddToBag }) {
           />
           <div className="product-modal__info">
             <div style={{ fontSize: '12px' }}>
-              {product.badge || product.season || 'OFF-WHITE™'}
+              {product.badge || product.season || 'FDEE™'}
             </div>
             <h2 className="product-modal__title">{product.title}</h2>
             <div style={{ fontSize: '12px' }}>COLORWAY: {product.colorway}</div>
@@ -428,7 +430,7 @@ export function PromoModal({ isOpen, onClose }) {
 }
 
 /**
- * Off-White™ Community / Account signup modal.
+ * FDEE™ Community / Account signup modal.
  */
 export function CommunityModal({ isOpen, onClose }) {
   const [email, setEmail] = useState('');
@@ -438,7 +440,7 @@ export function CommunityModal({ isOpen, onClose }) {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    setSubmittedMsg('WELCOME TO THE OFF-WHITE™ COMMUNITY. USE CODE OW10 AT CHECKOUT.');
+    setSubmittedMsg('WELCOME TO THE FDEE™ COMMUNITY. USE CODE OW10 AT CHECKOUT.');
     setEmail('');
   };
 
@@ -457,28 +459,28 @@ export function CommunityModal({ isOpen, onClose }) {
           <div className="community-modal__media">
             <img
               src="https://assets.contentsvc.com/offwhite/sha256/78533ca521878290737bf39095afd28a8bd2ab5bb0d39e122bb138d838a2eece/Nuovo_progetto_20260824T155928300.jpg?w=767&h=767&fm=avif"
-              alt="Off-White Community Editorial"
+              alt="FDEE Community Editorial"
               onError={(e) => {
                 e.currentTarget.src = FALLBACK_SVG;
               }}
             />
           </div>
           <div className="community-modal__form-pane">
-            <h3>JOIN THE OFF-WHITE™ COMMUNITY</h3>
+            <h3>JOIN THE FDEE™ COMMUNITY</h3>
             <p>
               Join our mailing list and enjoy 10% off your first order. Stay up to date with new
-              arrivals, promotions and events from Off-White™.
+              arrivals, promotions and events from FDEE™.
             </p>
             <div className="community-modal__wordmark">
-              Off-White<sup>™</sup>
+              FDEE<sup>™</sup>
             </div>
             <form onSubmit={handleSubmit}>
               <div className="community-modal__checks">
                 <label>
-                  <input type="checkbox" defaultChecked /> Off-White
+                  <input type="checkbox" defaultChecked /> FDEE
                 </label>
                 <label>
-                  <input type="checkbox" /> L/AB c/o Off-White
+                  <input type="checkbox" /> L/AB c/o FDEE
                 </label>
               </div>
               <div className="community-modal__radios">
@@ -503,7 +505,7 @@ export function CommunityModal({ isOpen, onClose }) {
               <label className="community-modal__consent">
                 <input type="checkbox" required />
                 <span>
-                  *By signing up you agree to receive Off-White marketing communications.
+                  *By signing up you agree to receive FDEE marketing communications.
                 </span>
               </label>
               <button type="submit" className="ow-cta community-modal__submit">

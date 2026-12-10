@@ -1,12 +1,12 @@
 export const FALLBACK_SVG =
   'data:image/svg+xml;charset=utf-8,' +
   encodeURIComponent(
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800"><rect width="600" height="800" fill="#000000" stroke="#9A0D1B" stroke-width="2"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#9A0D1B" font-family="monospace" font-size="22">OFF-WHITE™</text></svg>'
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800"><rect width="600" height="800" fill="#000000" stroke="#9A0D1B" stroke-width="2"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#9A0D1B" font-family="monospace" font-size="22">FDEE</text></svg>'
   );
 
 export const ANNOUNCEMENTS = [
   'SALE: UP TO 35% OFF SELECTED ITEMS + EXTRA 20% OFF WITH CODE OWEXTRA20 AT CHECKOUT',
-  'PLACE YOUR ORDER BY 8AM OF DEC 17TH TO RECEIVE YOUR OFF-WHITE™ GIFTS IN TIME FOR HOLIDAYS.',
+  'PLACE YOUR ORDER BY 8AM OF DEC 17TH TO RECEIVE YOUR FDEE™ GIFTS IN TIME FOR HOLIDAYS.',
 ];
 
 export const NAV_ITEMS = [
@@ -250,6 +250,18 @@ export const EXTRA_PRODUCTS = [
 
 export const ALL_PRODUCTS = [...PRODUCTS_C1, ...PRODUCTS_C2, ...EXTRA_PRODUCTS];
 
+export const DEFAULT_SETTINGS = {
+  brandName: 'FDEE',
+  promoCode: 'OWEXTRA20',
+  promoDiscountPercent: 20,
+  freeShippingThreshold: 300,
+  standardShipping: 15,
+  expressShipping: 25,
+  announcement: 'SALE: UP TO 35% OFF SELECTED ITEMS + EXTRA 20% OFF WITH CODE OWEXTRA20 AT CHECKOUT',
+  heroCta: '"SNEAKERS" C/O SCOTT "KID CUDI" MESCUDI',
+  logoDataUrl: '',
+};
+
 export const MEGA_MENUS = {
   men: {
     columns: [
@@ -289,7 +301,7 @@ export const MEGA_MENUS = {
           'Hoodies & Pants',
           'Signature Varsity',
           '"Mr. Davis" Fashion Show Capsule',
-          'Off-White™ c/o AC Milan',
+          'FDEE™ c/o AC Milan',
         ],
       },
     ],
@@ -317,12 +329,12 @@ export const MEGA_MENUS = {
       },
       {
         title: 'ICONS',
-        links: ['Out Of Office Sneakers', 'Be Right Back Sneakers', 'L/AB c/o Off-White™ Women'],
+        links: ['Out Of Office Sneakers', 'Be Right Back Sneakers', 'L/AB c/o FDEE™ Women'],
       },
     ],
     editorialImg:
       'https://assets.contentsvc.com/offwhite/sha256/2fcb33d0aabab16047043b6a2e2e231f2e7ad876e670f43ea022de48b4f8841b/Nuovo_progetto_20261022T112429229.jpg?w=864&h=1080&fm=avif',
-    editorialCaption: 'L/AB C/O OFF-WHITE™ WOMEN',
+    editorialCaption: 'L/AB C/O FDEE™ WOMEN',
   },
   trainers: {
     columns: [
@@ -392,15 +404,15 @@ export const MEGA_MENUS = {
   },
   brand: {
     columns: [
-      { title: 'ABOUT', links: ['Off-White™ Universe', 'Virgil Abloh™ Archive', 'Architecture & Spaces'] },
-      { title: 'PROJECTS', links: ['"10X10"', 'L/AB c/o Off-White™', 'Imaginary TV'] },
+      { title: 'ABOUT', links: ['FDEE™ Universe', 'Virgil Abloh™ Archive', 'Architecture & Spaces'] },
+      { title: 'PROJECTS', links: ['"10X10"', 'L/AB c/o FDEE™', 'Imaginary TV'] },
       { title: 'STORES', links: ['Store Locator', 'Milan Flagship', 'London Mayfair'] },
-      { title: 'COMMUNITY', links: ['Newsletter', 'Off-White™ App'] },
+      { title: 'COMMUNITY', links: ['Newsletter', 'FDEE™ App'] },
       { title: 'PRESS', links: ['Campaigns', 'Runway Archive'] },
     ],
     editorialImg:
       'https://assets.contentsvc.com/offwhite/sha256/2e7e7924f94f72ad3dc5ad2bda7acb833c43a6f8e6b59e64e88619fdfdeaabdf/HP_EYEWEAR.jpg?w=720&h=731&fm=avif',
-    editorialCaption: 'OFF-WHITE™ BRAND',
+    editorialCaption: 'FDEE™ BRAND',
   },
   lab: {
     columns: [
@@ -412,7 +424,7 @@ export const MEGA_MENUS = {
     ],
     editorialImg:
       'https://assets.contentsvc.com/offwhite/sha256/8b6f26848daa96de0156627b74f66d1864f19075afce65e6df66565a49b99d90/Nuovo_progetto_20261022T112400497.jpg?w=864&h=1080&fm=avif',
-    editorialCaption: 'L/AB C/O OFF-WHITE™',
+    editorialCaption: 'L/AB C/O FDEE™',
   },
 };
 

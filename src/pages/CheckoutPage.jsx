@@ -1,10 +1,10 @@
 import { useMemo, useState } from 'react';
-import { ALL_PRODUCTS, FALLBACK_SVG } from '../data/catalog.js';
+import { FALLBACK_SVG } from '../data/catalog.js';
 
-function money(n) { return `?${n}`; }
+function money(n) { return `?${Number(n || 0)}`; }
 
-export default function CheckoutPage({ bag, promoApplied, onApplyPromo, onUpdateQty, onRemoveItem, onPlaceOrder, onClearBag }) {
-  const [promoInput, setPromoInput] = useState(promoApplied ? 'OWEXTRA20' : '');
+export default function CheckoutPage({ bag, products = [], promoApplied, onApplyPromo, onUpdateQty, onRemoveItem, onPlaceOrder, onClearBag, settings }) {
+  const [promoInput, setPromoInput] = useState(promoApplied ? (settings?.promoCode || 'OWEXTRA20') : '');
   const [step, setStep] = useState('form'); // form | confirmed
   const [order, setOrder] = useState(null);
   const [form, setForm] = useState({
@@ -17,13 +17,15 @@ export default function CheckoutPage({ bag, promoApplied, onApplyPromo, onUpdate
   const [error, setError] = useState('');
 
   const lines = useMemo(() => bag.map((item) => {
-    const product = ALL_PRODUCTS.find((p) => p.id === item.id);
-    return product ? { ...item, product, lineTotal: product.price * item.qty } : null;
-  }).filter(Boolean), [bag]);
+    const product = products.find((p) => p.id === item.id);
+    return product ? { ...item, product, lineTotal: Number(product.price || 0) * item.qty } : null;
+  }).filter(Boolean), [bag, products]);
 
   const subtotal = lines.reduce((s, l) => s + l.lineTotal, 0);
-  const shippingCost = form.shipping === 'express' ? 25 : (subtotal >= 300 || subtotal === 0 ? 0 : 15);
-  const discount = promoApplied ? Math.round(subtotal * 0.2) : 0;
+  const shippingCost = form.shipping === 'express'
+    ? Number(settings?.expressShipping ?? 25)
+    : (subtotal >= Number(settings?.freeShippingThreshold ?? 300) || subtotal === 0 ? 0 : Number(settings?.standardShipping ?? 15));
+  const discount = promoApplied ? Math.round(subtotal * (Number(settings?.promoDiscountPercent ?? 20) / 100)) : 0;
   const total = Math.max(0, subtotal - discount + shippingCost);
 
   const onChange = (e) => setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
@@ -62,7 +64,7 @@ export default function CheckoutPage({ bag, promoApplied, onApplyPromo, onUpdate
     return (
       <div className="checkout-page">
         <div className="checkout-confirmation">
-          <p className="catalogue-page__eyebrow">OFF-WHITE? / ORDER CONFIRMED</p>
+          <p className="catalogue-page__eyebrow">FDEE / ORDER CONFIRMED</p>
           <h1 className="catalogue-page__title">THANK YOU</h1>
           <p className="checkout-confirmation__order">ORDER {order.id}</p>
           <p className="checkout-confirmation__copy">
@@ -98,7 +100,7 @@ export default function CheckoutPage({ bag, promoApplied, onApplyPromo, onUpdate
   return (
     <div className="checkout-page">
       <div className="catalogue-page__hero">
-        <p className="catalogue-page__eyebrow">OFF-WHITE? / CHECKOUT</p>
+        <p className="catalogue-page__eyebrow">FDEE / CHECKOUT</p>
         <h1 className="catalogue-page__title">CHECKOUT</h1>
       </div>
 
@@ -130,12 +132,12 @@ export default function CheckoutPage({ bag, promoApplied, onApplyPromo, onUpdate
               <label className={`checkout-option ${form.shipping === 'standard' ? 'is-selected' : ''}`}>
                 <input type="radio" name="shipping" value="standard" checked={form.shipping==='standard'} onChange={onChange} />
                 <span>Standard Delivery (3-7 business days)</span>
-                <span className="checkout-option__price">{subtotal >= 300 ? 'FREE' : '?15'}</span>
+                <span className="checkout-option__price">{subtotal >= Number(settings?.freeShippingThreshold ?? 300) ? 'FREE' : money(Number(settings?.standardShipping ?? 15))}</span>
               </label>
               <label className={`checkout-option ${form.shipping === 'express' ? 'is-selected' : ''}`}>
                 <input type="radio" name="shipping" value="express" checked={form.shipping==='express'} onChange={onChange} />
                 <span>Express Delivery (1-3 business days)</span>
-                <span className="checkout-option__price">?25</span>
+                <span className="checkout-option__price">{money(Number(settings?.expressShipping ?? 25))}</span>
               </label>
             </div>
           </section>
@@ -194,10 +196,10 @@ export default function CheckoutPage({ bag, promoApplied, onApplyPromo, onUpdate
           )}
 
           <div className="bag-promo-form checkout-promo">
-            <input className="bag-promo-input" value={promoInput} onChange={(e)=>setPromoInput(e.target.value)} placeholder="PROMO CODE (OWEXTRA20)" />
-            <button type="button" className="ow-cta bag-promo-btn" onClick={() => onApplyPromo(promoInput.trim().toUpperCase() === 'OWEXTRA20')}>APPLY</button>
+            <input className="bag-promo-input" value={promoInput} onChange={(e)=>setPromoInput(e.target.value)} placeholder={`PROMO CODE (${settings?.promoCode || 'OWEXTRA20'})`} />
+            <button type="button" className="ow-cta bag-promo-btn" onClick={() => onApplyPromo(promoInput.trim().toUpperCase() === String(settings?.promoCode || 'OWEXTRA20').toUpperCase())}>APPLY</button>
           </div>
-          {promoApplied && <p className="checkout-promo-applied">OWEXTRA20 APPLIED (-20%)</p>}
+          {promoApplied && <p className="checkout-promo-applied">{settings?.promoCode || 'OWEXTRA20'} APPLIED (-{Number(settings?.promoDiscountPercent ?? 20)}%)</p>}
 
           <div className="checkout-totals">
             <div className="checkout-totals__row"><span>SUBTOTAL</span><span>{money(subtotal)}</span></div>

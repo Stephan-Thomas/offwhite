@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ALL_PRODUCTS } from '../data/catalog.js';
 import ProductCard from '../components/ProductCard.jsx';
 
 const CATEGORY_LABELS = {
@@ -19,21 +18,22 @@ const CATEGORY_LABELS = {
 function matchesCategory(product, category, collection) {
   const c = (category || '').toLowerCase();
   const col = (collection || '').toLowerCase();
-  if (col === '10x10') return /10x10|scott mescudi/i.test(product.badge + ' ' + product.title);
+  const hay = `${product.badge || ''} ${product.title || ''} ${product.category || ''}`.toLowerCase();
+  if (col === '10x10') return /10x10|scott mescudi/.test(hay);
   if (!c) return true;
-  if (c === 'sale') return !!product.discount || /sale/i.test(product.badge || '');
-  if (c === 'new-in') return /new/i.test(product.badge || '') || /ss26|fw26/i.test(product.season || '');
-  if (c === 'gifting') return /jewellery|ring|bracelet|necklace|sunglasses|bag|sneakers/i.test(product.title);
-  if (c === 'trainers') return product.category === 'trainers' || /sneakers/i.test(product.title);
-  if (c === 'lab') return /lab|out of office|be right back/i.test(product.title + ' ' + (product.badge || ''));
-  if (c === 'accessories') return product.category === 'accessories' || /sunglasses|necklace|ring|bracelet|bag|belt/i.test(product.title);
-  if (c === 'kids') return product.category === 'kids' || /kids/i.test((product.badge || '') + ' ' + product.title);
-  if (c === 'men') return product.category === 'men' || /t-shirt|sneakers|shirt|hoodie/i.test(product.title);
-  if (c === 'women') return product.category === 'women' || /dress|bag|sunglasses|jewellery|ring|necklace|bracelet/i.test(product.title);
+  if (c === 'sale') return !!product.discount || /sale/.test((product.badge || '').toLowerCase());
+  if (c === 'new-in') return /new/.test((product.badge || '').toLowerCase()) || /ss26|fw26/.test((product.season || '').toLowerCase());
+  if (c === 'gifting') return /jewellery|jewelry|ring|bracelet|necklace|sunglasses|bag|sneakers/.test((product.title || '').toLowerCase());
+  if (c === 'trainers') return product.category === 'trainers' || /sneakers|trainer/.test(hay);
+  if (c === 'lab') return /lab|out of office|be right back/.test(hay);
+  if (c === 'accessories') return product.category === 'accessories' || /sunglasses|necklace|ring|bracelet|bag|belt|cap|watch/.test((product.title || '').toLowerCase());
+  if (c === 'kids') return product.category === 'kids' || /kid/.test(hay);
+  if (c === 'men') return product.category === 'men' || /t-shirt|sneakers|shirt|hoodie|pants/.test((product.title || '').toLowerCase());
+  if (c === 'women') return product.category === 'women' || /dress|bag|sunglasses|jewellery|jewelry|ring|necklace|bracelet/.test((product.title || '').toLowerCase());
   return true;
 }
 
-export default function CataloguePage({ route, wishlist, onToggleWishlist, onQuickView, onAddToBag }) {
+export default function CataloguePage({ route, products = [], wishlist, onToggleWishlist, onQuickView, onAddToBag, settings }) {
   const params = route.params;
   const category = params.get('category') || '';
   const collection = params.get('collection') || '';
@@ -46,31 +46,31 @@ export default function CataloguePage({ route, wishlist, onToggleWishlist, onQui
 
   const sizes = useMemo(() => {
     const set = new Set();
-    ALL_PRODUCTS.forEach((p) => (p.sizes || []).forEach((s) => set.add(s)));
+    products.forEach((p) => (p.sizes || []).forEach((s) => set.add(s)));
     return ['all', ...Array.from(set)];
-  }, []);
+  }, [products]);
 
   const filtered = useMemo(() => {
-    let items = ALL_PRODUCTS.filter((p) => matchesCategory(p, category, collection));
+    let items = products.filter((p) => matchesCategory(p, category, collection));
     const q = query.trim().toLowerCase();
     if (q) {
-      items = items.filter((p) => [p.title, p.colorway, p.badge, p.season, p.category].filter(Boolean).join(' ').toLowerCase().includes(q));
+      items = items.filter((p) => [p.title, p.colorway, p.badge, p.season, p.category, p.id].filter(Boolean).join(' ').toLowerCase().includes(q));
     }
     if (sizeFilter !== 'all') {
       items = items.filter((p) => (p.sizes || []).includes(sizeFilter));
     }
-    if (sort === 'price-asc') items = [...items].sort((a,b)=>a.price-b.price);
-    if (sort === 'price-desc') items = [...items].sort((a,b)=>b.price-a.price);
-    if (sort === 'name') items = [...items].sort((a,b)=>a.title.localeCompare(b.title));
+    if (sort === 'price-asc') items = [...items].sort((a, b) => Number(a.price || 0) - Number(b.price || 0));
+    if (sort === 'price-desc') items = [...items].sort((a, b) => Number(b.price || 0) - Number(a.price || 0));
+    if (sort === 'name') items = [...items].sort((a, b) => String(a.title || '').localeCompare(String(b.title || '')));
     return items;
-  }, [category, collection, query, sort, sizeFilter]);
+  }, [products, category, collection, query, sort, sizeFilter]);
 
   const title = collection === '10x10' ? '"10X10"' : (CATEGORY_LABELS[category] || 'CATALOGUE');
 
   return (
     <div className="catalogue-page">
       <div className="catalogue-page__hero">
-        <p className="catalogue-page__eyebrow">OFF-WHITE? / {title}</p>
+        <p className="catalogue-page__eyebrow">{settings?.brandName || 'FDEE'} / {title}</p>
         <h1 className="catalogue-page__title">{title}</h1>
         <p className="catalogue-page__count">{filtered.length} PRODUCTS</p>
       </div>
@@ -87,13 +87,13 @@ export default function CataloguePage({ route, wishlist, onToggleWishlist, onQui
         <div className="catalogue-toolbar__group">
           <label className="catalogue-toolbar__label">
             SIZE
-            <select className="catalogue-toolbar__select" value={sizeFilter} onChange={(e)=>setSizeFilter(e.target.value)}>
+            <select className="catalogue-toolbar__select" value={sizeFilter} onChange={(e) => setSizeFilter(e.target.value)}>
               {sizes.map((s) => <option key={s} value={s}>{s === 'all' ? 'ALL SIZES' : s}</option>)}
             </select>
           </label>
           <label className="catalogue-toolbar__label">
             SORT
-            <select className="catalogue-toolbar__select" value={sort} onChange={(e)=>setSort(e.target.value)}>
+            <select className="catalogue-toolbar__select" value={sort} onChange={(e) => setSort(e.target.value)}>
               <option value="featured">FEATURED</option>
               <option value="price-asc">PRICE: LOW TO HIGH</option>
               <option value="price-desc">PRICE: HIGH TO LOW</option>
