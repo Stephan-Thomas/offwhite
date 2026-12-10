@@ -1,0 +1,343 @@
+export const FALLBACK_SVG =
+  'data:image/svg+xml;charset=utf-8,' +
+  encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800"><rect width="600" height="800" fill="#000000" stroke="#9A0D1B" stroke-width="2"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#9A0D1B" font-family="monospace" font-size="22">OFF-WHITE™</text></svg>'
+  );
+
+export const ANNOUNCEMENTS = [
+  'SALE: UP TO 35% OFF SELECTED ITEMS + EXTRA 20% OFF WITH CODE OWEXTRA20 AT CHECKOUT',
+  'PLACE YOUR ORDER BY 8AM OF DEC 17TH TO RECEIVE YOUR OFF-WHITE™ GIFTS IN TIME FOR HOLIDAYS.',
+];
+
+export const NAV_ITEMS = [
+  { key: 'sale', label: 'SALE', href: '#sale' },
+  { key: 'gifting', label: '"FOR GIFTING"', href: '#gifting' },
+  { key: 'new-in', label: 'NEW IN', href: '#new-in' },
+  { key: '10x10', label: '"10X10"', href: '#scott-mescudi' },
+  { key: 'men', label: 'MEN', href: '#men' },
+  { key: 'women', label: 'WOMEN', href: '#women' },
+  { key: 'trainers', label: 'TRAINERS', href: '#scott-mescudi' },
+  { key: 'accessories', label: 'ACCESSORIES', href: '#eyewear-jewellery' },
+  { key: 'kids', label: 'KIDS', href: '#kids-section' },
+  { key: 'brand', label: 'BRAND', href: null },
+  { key: 'lab', label: 'L/AB', href: '#lab-section' },
+];
+
+export const PRODUCTS_C1 = [
+  {
+    id: 'OF06882101',
+    title: '10x10 Scott Mescudi OOO Off Patch Sneakers',
+    colorway: 'WHITE / WHITE',
+    price: 630,
+    badge: '"10X10"',
+    season: '',
+    soldOut: false,
+    sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44', 'EU 45'],
+    img: 'https://www.off---white.com/dw/image/v2/BGDG_PRD/on/demandware.static/-/Sites-51/default/dwb8122881/images/zoom/OF06882_101_8.jpg?sw=393&sh=522&strip=false',
+    altImg: 'https://www.off---white.com/dw/image/v2/BGDG_PRD/on/demandware.static/-/Sites-51/default/dw5be667c7/images/zoom/OF06882_101_6.jpg?sw=393&sh=522&strip=false',
+  },
+  {
+    id: '44MAA120S27J018100',
+    title: '10x10 Scott Mescudi Artist T-Shirt',
+    colorway: 'WHITE / MULTI',
+    price: 205,
+    badge: '"10X10"',
+    season: '',
+    soldOut: false,
+    sizes: ['XS', 'S', 'M', 'L', 'XL'],
+    img: 'https://assets.contentsvc.com/offwhite/sha256/5bfe363780ec781c446ad91f61f89edd124ebadeb714e567a07d2974d2dd4df9/44MAA120S27J018_100_1.jpg?w=1750&h=2334&fm=avif',
+    altImg: 'https://assets.contentsvc.com/offwhite/sha256/5bfe363780ec781c446ad91f61f89edd124ebadeb714e567a07d2974d2dd4df9/44MAA120S27J018_100_1.jpg?w=1750&h=2334&fm=avif',
+  },
+  {
+    id: 'OF06882609',
+    title: '10x10 Scott Mescudi OOO Off Patch Sneakers',
+    colorway: 'WHITE / RED',
+    price: 630,
+    badge: '"10X10"',
+    season: '',
+    soldOut: false,
+    sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44', 'EU 45'],
+    img: 'https://www.off---white.com/dw/image/v2/BGDG_PRD/on/demandware.static/-/Sites-51/default/dw82aa01da/images/zoom/OF06882_609_8.jpg?sw=393&sh=522&strip=false',
+    altImg: 'https://www.off---white.com/dw/image/v2/BGDG_PRD/on/demandware.static/-/Sites-51/default/dw5611001f/images/zoom/OF06882_609_6.jpg?sw=393&sh=522&strip=false',
+  },
+  {
+    id: '44MAA120S27J01A100',
+    title: '10x10 Scott Mescudi Real Ones Cry T-Shirt',
+    colorway: 'WHITE / GREEN',
+    price: 205,
+    badge: '"10X10"',
+    season: '',
+    soldOut: false,
+    sizes: ['XS', 'S', 'M', 'L', 'XL'],
+    img: 'https://assets.contentsvc.com/offwhite/sha256/4dcffb1a12843bb9a3b4ad4adb138d17a3497431d81754808e1302a260a9b7ab/44MAA120S27J01A_100_1.jpg?w=1750&h=2334&fm=avif',
+    altImg: 'https://assets.contentsvc.com/offwhite/sha256/4dcffb1a12843bb9a3b4ad4adb138d17a3497431d81754808e1302a260a9b7ab/44MAA120S27J01A_100_1.jpg?w=1750&h=2334&fm=avif',
+  },
+  {
+    id: 'OF06882310',
+    title: '10x10 Scott Mescudi OOO Off Patch Sneakers',
+    colorway: 'BLACK / FLUORESCENT GREEN',
+    price: 630,
+    badge: '"10X10"',
+    season: '',
+    soldOut: false,
+    sizes: ['EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44', 'EU 45'],
+    img: 'https://www.off---white.com/dw/image/v2/BGDG_PRD/on/demandware.static/-/Sites-51/default/dw799dc576/images/zoom/OF06882_310_8.jpg?sw=393&sh=522&strip=false',
+    altImg: 'https://www.off---white.com/dw/image/v2/BGDG_PRD/on/demandware.static/-/Sites-51/default/dw6721440d/images/zoom/OF06882_310_0.jpg?sw=393&sh=522&strip=false',
+  },
+];
+
+export const PRODUCTS_C2 = [
+  {
+    id: 'OW104910071331007',
+    title: 'Earth Dark Grey Lens Sunglasses',
+    colorway: 'SHINY BLACK',
+    price: 280,
+    badge: '',
+    season: '',
+    soldOut: false,
+    sizes: ['ONE SIZE'],
+    img: 'https://www.off---white.com/dw/image/v2/BGDG_PRD/on/demandware.static/-/Sites-51/default/dwc5b87551/images/zoom/OW10491007133_1007_0.jpg?sw=393&sh=522&strip=false',
+    altImg: 'https://www.off---white.com/dw/image/v2/BGDG_PRD/on/demandware.static/-/Sites-51/default/dwdb1d74f5/images/zoom/OW10491007133_1007_4.jpg?sw=393&sh=522&strip=false',
+  },
+  {
+    id: 'C06050PMCS18KVOW',
+    title: '18K Yellow Gold Vermeil Arrow Malachite Medallion Necklace',
+    colorway: 'GOLD / MALACHITE',
+    price: 776,
+    badge: '',
+    season: 'FW26',
+    soldOut: true,
+    sizes: ['ONE SIZE'],
+    img: 'https://www.off---white.com/dw/image/v2/BGDG_PRD/on/demandware.static/-/Sites-51/default/dw2e5ed3f1/images/zoom/C06050_PMCS18KVOW_0.jpg?sw=393&sh=522&strip=false',
+    altImg: 'https://www.off---white.com/dw/image/v2/BGDG_PRD/on/demandware.static/-/Sites-51/default/dw24be427c/images/zoom/C06050_PMCS18KVOW_1.jpg?sw=393&sh=522&strip=false',
+  },
+  {
+    id: 'OW10226045506045',
+    title: 'Virgil M Light Purple Lens Sunglasses',
+    colorway: 'SHINY YELLOW HAVANA',
+    price: 192,
+    oldPrice: 255,
+    discount: '-25%',
+    badge: '',
+    season: 'FW26',
+    soldOut: false,
+    sizes: ['ONE SIZE'],
+    img: 'https://www.off---white.com/dw/image/v2/BGDG_PRD/on/demandware.static/-/Sites-51/default/dw5dcb7a67/images/zoom/OW1022604550_6045_0.jpg?sw=393&sh=522&strip=false',
+    altImg: 'https://www.off---white.com/dw/image/v2/BGDG_PRD/on/demandware.static/-/Sites-51/default/dw28b38e7f/images/zoom/OW1022604550_6045_1.jpg?sw=393&sh=522&strip=false',
+  },
+  {
+    id: 'C07883MOXS18KVOW',
+    title: '18K Yellow Gold Vermeil OW Monogram Signet Ring',
+    colorway: 'GOLD / ONYX',
+    price: 429,
+    badge: '',
+    season: 'FW26',
+    soldOut: false,
+    sizes: ['IT 56', 'IT 58', 'IT 60', 'IT 62'],
+    img: 'https://www.off---white.com/dw/image/v2/BGDG_PRD/on/demandware.static/-/Sites-51/default/dwfcbca130/images/zoom/C07883_MOXS18KVOW_0.jpg?sw=393&sh=522&strip=false',
+    altImg: 'https://www.off---white.com/dw/image/v2/BGDG_PRD/on/demandware.static/-/Sites-51/default/dw13bb9f98/images/zoom/C07883_MOXS18KVOW_1.jpg?sw=393&sh=522&strip=false',
+  },
+  {
+    id: 'OW10521050571050',
+    title: 'Berkeley Light Green Lens Sunglasses',
+    colorway: 'SHINY DARK HAVANA',
+    price: 192,
+    oldPrice: 255,
+    discount: '-25%',
+    badge: '',
+    season: 'FW26',
+    soldOut: false,
+    sizes: ['ONE SIZE'],
+    img: 'https://www.off---white.com/dw/image/v2/BGDG_PRD/on/demandware.static/-/Sites-51/default/dw8e8c892b/images/zoom/OW1052105057_1050_0.jpg?sw=393&sh=522&strip=false',
+    altImg: 'https://www.off---white.com/dw/image/v2/BGDG_PRD/on/demandware.static/-/Sites-51/default/dw274cc16c/images/zoom/OW1052105057_1050_1.jpg?sw=393&sh=522&strip=false',
+  },
+  {
+    id: 'C07887CLGDS18KVOW',
+    title: '18K Yellow Gold Vermeil Lab-Grown Diamond Leather Cord Bracelet',
+    colorway: 'GOLD / BLACK',
+    price: 343,
+    badge: '',
+    season: 'FW26',
+    soldOut: false,
+    sizes: ['ONE SIZE'],
+    img: 'https://www.off---white.com/dw/image/v2/BGDG_PRD/on/demandware.static/-/Sites-51/default/dwf3b9646a/images/zoom/C07887_CLGDS18KVOW_0.jpg?sw=393&sh=522&strip=false',
+    altImg: 'https://www.off---white.com/dw/image/v2/BGDG_PRD/on/demandware.static/-/Sites-51/default/dw5a132418/images/zoom/C07887_CLGDS18KVOW_1.jpg?sw=393&sh=522&strip=false',
+  },
+];
+
+export const ALL_PRODUCTS = [...PRODUCTS_C1, ...PRODUCTS_C2];
+
+export const MEGA_MENUS = {
+  men: {
+    columns: [
+      {
+        title: 'CLOTHING',
+        links: [
+          'T-Shirts',
+          'Hoodies & Sweatshirts',
+          'Outerwear',
+          'Shirts',
+          'Knitwear',
+          'Denim',
+          'Pants',
+          'Shorts',
+          'Underwear and Socks',
+          'L/AB T-Shirts',
+          'L/AB Hoodies',
+        ],
+      },
+      {
+        title: 'SHOES',
+        links: ['Trainers', 'Other Shoes', 'L/AB Sneakers'],
+      },
+      {
+        title: 'ACCESSORIES',
+        links: ['Watches', 'Eyewear', 'Jewelry', 'Fine Jewelry', 'Caps'],
+      },
+      {
+        title: 'BAGS',
+        links: ['All Bags', 'Backpacks'],
+      },
+      {
+        title: 'ICONS',
+        links: [
+          'Out Of Office Sneakers',
+          'Be Right Back Sneakers',
+          'Hoodies & Pants',
+          'Signature Varsity',
+          '"Mr. Davis" Fashion Show Capsule',
+          'Off-White™ c/o AC Milan',
+        ],
+      },
+    ],
+    editorialImg:
+      'https://assets.contentsvc.com/offwhite/sha256/30b59b5b702034392afa9cace36a2656c759ffa1704e5ad1a1edaa9e16478f5d/OFFWHI3.JPG?w=288&h=288&fm=avif',
+    editorialCaption: 'MEN FW26 COLLECTION',
+  },
+  women: {
+    columns: [
+      {
+        title: 'CLOTHING',
+        links: ['Dresses', 'Tops & T-Shirts', 'Hoodies & Sweatshirts', 'Outerwear', 'Knitwear', 'Denim', 'Pants & Skirts'],
+      },
+      {
+        title: 'SHOES',
+        links: ['Trainers', 'Heels & Pumps', 'Boots', 'Slides & Flats'],
+      },
+      {
+        title: 'BAGS',
+        links: ['Jitney Bags', 'Diagonal Bags', 'Crossbody', 'Totes'],
+      },
+      {
+        title: 'ACCESSORIES',
+        links: ['Eyewear', 'Fine Jewelry', 'Belts', 'Hats & Scarves'],
+      },
+      {
+        title: 'ICONS',
+        links: ['Out Of Office Sneakers', 'Be Right Back Sneakers', 'L/AB c/o Off-White™ Women'],
+      },
+    ],
+    editorialImg:
+      'https://assets.contentsvc.com/offwhite/sha256/2fcb33d0aabab16047043b6a2e2e231f2e7ad876e670f43ea022de48b4f8841b/Nuovo_progetto_20261022T112429229.jpg?w=864&h=1080&fm=avif',
+    editorialCaption: 'L/AB C/O OFF-WHITE™ WOMEN',
+  },
+  trainers: {
+    columns: [
+      {
+        title: 'SILHOUETTES',
+        links: ['Out Of Office', 'Be Right Back', '10X10 Scott Mescudi', 'Vulcanized', 'L/AB Sneakers'],
+      },
+      {
+        title: 'GENDER',
+        links: ['Men Trainers', 'Women Trainers', 'Kids Trainers'],
+      },
+      {
+        title: 'HIGHLIGHTS',
+        links: ['New Arrivals', 'Best Sellers', 'Limited Editions'],
+      },
+      {
+        title: 'CARE',
+        links: ['Sneaker Sizing', 'Materials Guide'],
+      },
+      {
+        title: 'CAPSULES',
+        links: ['"SNEAKERS" c/o Kid Cudi', '10X10 Archive'],
+      },
+    ],
+    editorialImg:
+      'https://www.off---white.com/dw/image/v2/BGDG_PRD/on/demandware.static/-/Sites-51/default/dwb8122881/images/zoom/OF06882_101_8.jpg?sw=393&sh=522&strip=false',
+    editorialCaption: '"10X10" SNEAKERS',
+  },
+  accessories: {
+    columns: [
+      {
+        title: 'EYEWEAR',
+        links: ['All Sunglasses', 'Virgil M Frames', 'Earth Collection', 'Berkeley Frames'],
+      },
+      {
+        title: 'FINE JEWELLERY',
+        links: ['18K Gold Vermeil', 'Necklaces', 'Signet Rings', 'Cord Bracelets'],
+      },
+      {
+        title: 'SOFT ACCESSORIES',
+        links: ['Industrial Belts', 'Caps & Beanies', 'Socks', 'Keychains'],
+      },
+      {
+        title: 'TECH & HOME',
+        links: ['Phone Cases', 'Home Objects'],
+      },
+      {
+        title: 'GIFTING',
+        links: ['Gifts Under £300', 'Luxury Gifts'],
+      },
+    ],
+    editorialImg:
+      'https://assets.contentsvc.com/offwhite/sha256/96826ea52f2217cda0af421bc0a3ad41554c8b770979b627c4ee41b1ccb48eda/HP_jewellery.jpg?w=720&h=731&fm=avif',
+    editorialCaption: 'FINE JEWELLERY',
+  },
+  kids: {
+    columns: [
+      { title: 'BOY', links: ['Shop All Boy', 'T-Shirts & Hoodies', 'Outerwear', 'Trainers'] },
+      { title: 'GIRL', links: ['Shop All Girl', 'T-Shirts & Hoodies', 'Dresses', 'Trainers'] },
+      { title: 'ACCESSORIES', links: ['Bags', 'Hats', 'Socks'] },
+      { title: 'BY AGE', links: ['4–8 Years', '10–14 Years'] },
+      { title: 'HIGHLIGHTS', links: ['"NIGHT AT THE MUSEUM"'] },
+    ],
+    editorialImg:
+      'https://assets.contentsvc.com/offwhite/sha256/18e179a69f083dbc7399e30897efda8c0f4f42e69b150f1c558b0abf1b89ee6e/Nuovo_progetto_20261021T161011215.jpg?w=864&h=1080&fm=avif',
+    editorialCaption: 'KIDS COLLECTION',
+  },
+  brand: {
+    columns: [
+      { title: 'ABOUT', links: ['Off-White™ Universe', 'Virgil Abloh™ Archive', 'Architecture & Spaces'] },
+      { title: 'PROJECTS', links: ['"10X10"', 'L/AB c/o Off-White™', 'Imaginary TV'] },
+      { title: 'STORES', links: ['Store Locator', 'Milan Flagship', 'London Mayfair'] },
+      { title: 'COMMUNITY', links: ['Newsletter', 'Off-White™ App'] },
+      { title: 'PRESS', links: ['Campaigns', 'Runway Archive'] },
+    ],
+    editorialImg:
+      'https://assets.contentsvc.com/offwhite/sha256/2e7e7924f94f72ad3dc5ad2bda7acb833c43a6f8e6b59e64e88619fdfdeaabdf/HP_EYEWEAR.jpg?w=720&h=731&fm=avif',
+    editorialCaption: 'OFF-WHITE™ BRAND',
+  },
+  lab: {
+    columns: [
+      { title: 'L/AB MEN', links: ['L/AB T-Shirts', 'L/AB Hoodies', 'L/AB Sneakers'] },
+      { title: 'L/AB WOMEN', links: ['L/AB Tops', 'L/AB Zip Hoodies', 'L/AB Footwear'] },
+      { title: 'ETHOS', links: ['Material Innovation', 'Process Over Outcome'] },
+      { title: 'DROPS', links: ['Current Release'] },
+      { title: 'EXPLORE', links: ['L/AB Universe'] },
+    ],
+    editorialImg:
+      'https://assets.contentsvc.com/offwhite/sha256/8b6f26848daa96de0156627b74f66d1864f19075afce65e6df66565a49b99d90/Nuovo_progetto_20261022T112400497.jpg?w=864&h=1080&fm=avif',
+    editorialCaption: 'L/AB C/O OFF-WHITE™',
+  },
+};
+
+export const COUNTRIES = [
+  'UNITED KINGDOM',
+  'UNITED STATES',
+  'ITALY',
+  'FRANCE',
+  'GERMANY',
+  'JAPAN',
+];
