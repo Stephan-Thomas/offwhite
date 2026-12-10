@@ -65,7 +65,7 @@ export default function Footer() {
           <h3 className="footer-col__heading">HELP</h3>
           <ul className="footer-col__list">
             <li>
-              <a href="#shipping">Shipping &amp; Delivery</a>
+              <a href="#/checkout">Shipping &amp; Delivery</a>
             </li>
             <li>
               <a href="#returns">Returns &amp; Refunds</a>
@@ -74,7 +74,7 @@ export default function Footer() {
               <a href="#contact">Contact Us</a>
             </li>
             <li>
-              <a href="#track-order">Order Tracking</a>
+              <a href="#/admin">Order Tracking</a>
             </li>
           </ul>
         </nav>
@@ -87,6 +87,9 @@ export default function Footer() {
             </li>
             <li>
               <a href="#stores">Store Locator</a>
+            </li>
+            <li>
+              <a href="#/admin">Admin</a>
             </li>
           </ul>
         </nav>

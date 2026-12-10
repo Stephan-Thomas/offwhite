@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Footer from './components/Footer.jsx';
 import Header from './components/Header.jsx';
 import { DoubleHero, FullHero } from './components/HeroSection.jsx';
@@ -13,7 +13,18 @@ import {
 } from './components/Overlays.jsx';
 import ProductCarousel from './components/ProductCarousel.jsx';
 import AppPromoSection from './components/AppPromoSection.jsx';
+import AdminPage from './pages/AdminPage.jsx';
+import CataloguePage from './pages/CataloguePage.jsx';
+import CheckoutPage from './pages/CheckoutPage.jsx';
 import { ALL_PRODUCTS, PRODUCTS_C1, PRODUCTS_C2 } from './data/catalog.js';
+
+function getRoute() {
+  const h = window.location.hash || '#/';
+  const [pathPart, queryPart] = h.slice(1).split('?');
+  const path = pathPart || '/';
+  const params = new URLSearchParams(queryPart || '');
+  return { path, params };
+}
 
 function loadStoredArray(key) {
   try {
@@ -28,10 +39,12 @@ function loadStoredArray(key) {
  * Root Off-White™ React storefront application.
  */
 export default function App() {
+  const [route, setRoute] = useState(getRoute());
   const [promoDismissed, setPromoDismissed] = useState(false);
   const [wishlist, setWishlist] = useState(() => loadStoredArray('ow_wishlist'));
   const [bag, setBag] = useState(() => loadStoredArray('ow_bag'));
   const [promoApplied, setPromoApplied] = useState(false);
+  const [orders, setOrders] = useState(() => loadStoredArray('ow_orders'));
 
   const [activeDrawer, setActiveDrawer] = useState(null); // 'bag' | 'wishlist' | 'mobile' | null
   const [searchOpen, setSearchOpen] = useState(false);
@@ -46,6 +59,16 @@ export default function App() {
   useEffect(() => {
     localStorage.setItem('ow_bag', JSON.stringify(bag));
   }, [bag]);
+
+  useEffect(() => {
+    localStorage.setItem('ow_orders', JSON.stringify(orders));
+  }, [orders]);
+
+  useEffect(() => {
+    const onHash = () => setRoute(getRoute());
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
 
   useEffect(() => {
     const onKeyDown = (e) => {
@@ -71,6 +94,10 @@ export default function App() {
   // Scroll-reveal animations
   useEffect(() => {
     const els = Array.from(document.querySelectorAll('[data-reveal]'));
+    const showIfVisible = (el) => {
+      const r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight * 0.95) el.classList.add('is-visible');
+    };
     if (!('IntersectionObserver' in window)) {
       els.forEach((el) => el.classList.add('is-visible'));
       return;
@@ -86,9 +113,14 @@ export default function App() {
       },
       { threshold: 0.12, rootMargin: '0px 0px -6% 0px' }
     );
-    els.forEach((el) => io.observe(el));
+    els.forEach((el) => { showIfVisible(el); io.observe(el); });
     return () => io.disconnect();
-  }, []);
+  }, [route.path]);
+
+  // Scroll to top on route change
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [route.path]);
 
   const toggleWishlist = (productId) => {
     setWishlist((prev) => {
@@ -123,7 +155,17 @@ export default function App() {
     setBag((prev) => prev.filter((_, i) => i !== idx));
   };
 
+  const clearBag = () => setBag([]);
+
+  const placeOrder = (order) => {
+    setOrders((prev) => [order, ...prev]);
+    setBag([]);
+    setPromoApplied(false);
+  };
+
   const bagCount = bag.reduce((sum, item) => sum + item.qty, 0);
+  const page = useMemo(() => route.path.replace(/^\/+/, '') || '/', [route]);
+  const isHome = page === '/' || page === '' || page === '/home';
 
   return (
     <>
@@ -141,14 +183,16 @@ export default function App() {
       />
 
       <main id="top" className={`page-main ${promoDismissed ? 'page-main--promo-dismissed' : ''}`}>
+        {isHome ? (
+        <>
         {/* Section 1: 10X10 Scott Mescudi Hero */}
         <FullHero
           id="scott-mescudi"
           img="https://assets.contentsvc.com/offwhite/sha256/a3cfd27a46d601626b78dc9713b8f581386d17eecf3e22a5725eafa6b7090ec2/Nuovo_progetto_20261201T155629382.jpg?w=1600&h=750&fm=avif"
           alt="Scott Kid Cudi Mescudi wearing Off-White 10x10 OOO Off Patch Sneakers"
-          href="#carousel-10x10"
+          href="#/catalogue?collection=10x10"
           ctaPosition="mid"
-          ctas={[{ label: '"SNEAKERS" C/O SCOTT "KID CUDI" MESCUDI', href: '#carousel-10x10' }]}
+          ctas={[{ label: '"SNEAKERS" C/O SCOTT "KID CUDI" MESCUDI', href: '#/catalogue?collection=10x10', animated: true }]}
         />
 
         {/* Section 2: 10X10 Product Carousel */}
@@ -246,6 +290,41 @@ export default function App() {
 
         {/* Section 8: App Download Promo */}
         <AppPromoSection />
+        </>
+        ) : page === 'catalogue' ? (
+          <CataloguePage
+            route={route}
+            wishlist={wishlist}
+            onToggleWishlist={toggleWishlist}
+            onQuickView={setQuickViewProduct}
+            onAddToBag={addToBag}
+          />
+        ) : page === 'checkout' ? (
+          <CheckoutPage
+            bag={bag}
+            promoApplied={promoApplied}
+            onApplyPromo={setPromoApplied}
+            onUpdateQty={updateBagQty}
+            onRemoveItem={removeBagItem}
+            onPlaceOrder={placeOrder}
+            onClearBag={clearBag}
+          />
+        ) : page === 'admin' ? (
+          <AdminPage
+            bag={bag}
+            wishlist={wishlist}
+            orders={orders}
+            promoApplied={promoApplied}
+          />
+        ) : (
+          <CataloguePage
+            route={{ path: '/catalogue', params: new URLSearchParams() }}
+            wishlist={wishlist}
+            onToggleWishlist={toggleWishlist}
+            onQuickView={setQuickViewProduct}
+            onAddToBag={addToBag}
+          />
+        )}
       </main>
 
       <Footer />

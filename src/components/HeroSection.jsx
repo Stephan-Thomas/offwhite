@@ -4,6 +4,21 @@ import { FALLBACK_SVG } from '../data/catalog.js';
  * Full-width editorial hero banner with floating CTA buttons.
  */
 export function FullHero({ id, variantClass = '', img, alt, href, ctas, ctaPosition = 'mid' }) {
+  const renderLabel = (cta) => {
+    if (!cta.animated) return cta.label;
+    // Split into words for staggered slide-up reveal animation
+    const words = cta.label.split(' ');
+    return (
+      <span className="hero-cta-animated" aria-label={cta.label}>
+        {words.map((word, i) => (
+          <span key={`${word}-${i}`} className="hero-cta-animated__word" style={{ animationDelay: `${0.04 * i}s` }}>
+            <span className="hero-cta-animated__inner">{word}&nbsp;</span>
+          </span>
+        ))}
+      </span>
+    );
+  };
+
   return (
     <section className={`hero-full ${variantClass} reveal-on-scroll`} id={id} data-reveal>
       <a href={href} className="hero-full__media-link" aria-label={alt}>
@@ -18,8 +33,8 @@ export function FullHero({ id, variantClass = '', img, alt, href, ctas, ctaPosit
       </a>
       <div className={ctaPosition === 'bottom' ? 'hero-full__bottom-ctas' : 'hero-full__cta-wrap'}>
         {ctas.map((cta) => (
-          <a key={cta.label} href={cta.href} className="ow-cta">
-            {cta.label}
+          <a key={cta.label} href={cta.href} className={`ow-cta ${cta.animated ? 'ow-cta--hero-animated' : ''}`}>
+            {renderLabel(cta)}
           </a>
         ))}
       </div>

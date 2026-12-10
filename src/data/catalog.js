@@ -10,17 +10,17 @@ export const ANNOUNCEMENTS = [
 ];
 
 export const NAV_ITEMS = [
-  { key: 'sale', label: 'SALE', href: '#sale' },
-  { key: 'gifting', label: '"FOR GIFTING"', href: '#gifting' },
-  { key: 'new-in', label: 'NEW IN', href: '#new-in' },
-  { key: '10x10', label: '"10X10"', href: '#scott-mescudi' },
-  { key: 'men', label: 'MEN', href: '#men' },
-  { key: 'women', label: 'WOMEN', href: '#women' },
-  { key: 'trainers', label: 'TRAINERS', href: '#scott-mescudi' },
-  { key: 'accessories', label: 'ACCESSORIES', href: '#eyewear-jewellery' },
-  { key: 'kids', label: 'KIDS', href: '#kids-section' },
+  { key: 'sale', label: 'SALE', href: '#/catalogue?category=sale' },
+  { key: 'gifting', label: '"FOR GIFTING"', href: '#/catalogue?category=gifting' },
+  { key: 'new-in', label: 'NEW IN', href: '#/catalogue?category=new-in' },
+  { key: '10x10', label: '"10X10"', href: '#/catalogue?collection=10x10' },
+  { key: 'men', label: 'MEN', href: '#/catalogue?category=men' },
+  { key: 'women', label: 'WOMEN', href: '#/catalogue?category=women' },
+  { key: 'trainers', label: 'TRAINERS', href: '#/catalogue?category=trainers' },
+  { key: 'accessories', label: 'ACCESSORIES', href: '#/catalogue?category=accessories' },
+  { key: 'kids', label: 'KIDS', href: '#/catalogue?category=kids' },
   { key: 'brand', label: 'BRAND', href: null },
-  { key: 'lab', label: 'L/AB', href: '#lab-section' },
+  { key: 'lab', label: 'L/AB', href: '#/catalogue?category=lab' },
 ];
 
 export const PRODUCTS_C1 = [
@@ -165,7 +165,90 @@ export const PRODUCTS_C2 = [
   },
 ];
 
-export const ALL_PRODUCTS = [...PRODUCTS_C1, ...PRODUCTS_C2];
+export const EXTRA_PRODUCTS = [
+  {
+    id: 'OMAA027C99JER001',
+    title: 'Arrow Logo T-Shirt',
+    colorway: 'BLACK / WHITE',
+    price: 295,
+    badge: 'NEW IN',
+    season: 'SS26',
+    soldOut: false,
+    category: 'men',
+    sizes: ['XS', 'S', 'M', 'L', 'XL'],
+    img: 'https://assets.contentsvc.com/offwhite/sha256/30b59b5b702034392afa9cace36a2656c759ffa1704e5ad1a1edaa9e16478f5d/OFFWHI3.JPG?w=900&h=1200&fm=avif',
+    altImg: 'https://assets.contentsvc.com/offwhite/sha256/30b59b5b702034392afa9cace36a2656c759ffa1704e5ad1a1edaa9e16478f5d/OFFWHI3.JPG?w=900&h=1200&fm=avif',
+  },
+  {
+    id: 'OWIA001S26LEA001',
+    title: 'Out Of Office Leather Sneakers',
+    colorway: 'WHITE / BLACK',
+    price: 495,
+    badge: 'ICON',
+    season: 'SS26',
+    soldOut: false,
+    category: 'trainers',
+    sizes: ['EU 38', 'EU 39', 'EU 40', 'EU 41', 'EU 42', 'EU 43', 'EU 44'],
+    img: 'https://www.off---white.com/dw/image/v2/BGDG_PRD/on/demandware.static/-/Sites-51/default/dwb8122881/images/zoom/OF06882_101_8.jpg?sw=600&sh=800&strip=false',
+    altImg: 'https://www.off---white.com/dw/image/v2/BGDG_PRD/on/demandware.static/-/Sites-51/default/dw5be667c7/images/zoom/OF06882_101_6.jpg?sw=600&sh=800&strip=false',
+  },
+  {
+    id: 'OWBA002S26NYL001',
+    title: 'Jitney 1.4 Shoulder Bag',
+    colorway: 'BLACK / CARMINE',
+    price: 890,
+    badge: 'BAGS',
+    season: 'SS26',
+    soldOut: false,
+    category: 'women',
+    sizes: ['ONE SIZE'],
+    img: 'https://assets.contentsvc.com/offwhite/sha256/96826ea52f2217cda0af421bc0a3ad41554c8b770979b627c4ee41b1ccb48eda/HP_jewellery.jpg?w=720&h=731&fm=avif',
+    altImg: 'https://assets.contentsvc.com/offwhite/sha256/96826ea52f2217cda0af421bc0a3ad41554c8b770979b627c4ee41b1ccb48eda/HP_jewellery.jpg?w=720&h=731&fm=avif',
+  },
+  {
+    id: 'OWKG001S26JER001',
+    title: 'Kids Arrow Skate Tee',
+    colorway: 'WHITE / BLACK',
+    price: 150,
+    badge: 'KIDS',
+    season: 'SS26',
+    soldOut: false,
+    category: 'kids',
+    sizes: ['4Y', '6Y', '8Y', '10Y', '12Y', '14Y'],
+    img: 'https://assets.contentsvc.com/offwhite/sha256/18e179a69f083dbc7399e30897efda8c0f4f42e69b150f1c558b0abf1b89ee6e/Nuovo_progetto_20261021T161011215.jpg?w=864&h=1080&fm=avif',
+    altImg: 'https://assets.contentsvc.com/offwhite/sha256/591eb03b928edcf5db2093304c262b9d57648823f282914d88667e1e19d89cdc/Nuovo_progetto_20261021T160944860.jpg?w=864&h=1080&fm=avif',
+  },
+  {
+    id: 'OWAC001S26CAP001',
+    title: 'Industrial Belt Cap',
+    colorway: 'BLACK / CARMINE',
+    price: 225,
+    badge: 'ACCESSORIES',
+    season: 'SS26',
+    soldOut: false,
+    category: 'accessories',
+    sizes: ['ONE SIZE'],
+    img: 'https://assets.contentsvc.com/offwhite/sha256/2e7e7924f94f72ad3dc5ad2bda7acb833c43a6f8e6b59e64e88619fdfdeaabdf/HP_EYEWEAR.jpg?w=720&h=731&fm=avif',
+    altImg: 'https://assets.contentsvc.com/offwhite/sha256/2e7e7924f94f72ad3dc5ad2bda7acb833c43a6f8e6b59e64e88619fdfdeaabdf/HP_EYEWEAR.jpg?w=720&h=731&fm=avif',
+  },
+  {
+    id: 'OWWA001S26DRS001',
+    title: 'Marker Midi Dress',
+    colorway: 'BLACK',
+    price: 750,
+    oldPrice: 980,
+    discount: '-24%',
+    badge: 'SALE',
+    season: 'FW26',
+    soldOut: false,
+    category: 'women',
+    sizes: ['XS', 'S', 'M', 'L'],
+    img: 'https://assets.contentsvc.com/offwhite/sha256/2fcb33d0aabab16047043b6a2e2e231f2e7ad876e670f43ea022de48b4f8841b/Nuovo_progetto_20261022T112429229.jpg?w=864&h=1080&fm=avif',
+    altImg: 'https://assets.contentsvc.com/offwhite/sha256/2fcb33d0aabab16047043b6a2e2e231f2e7ad876e670f43ea022de48b4f8841b/Nuovo_progetto_20261022T112429229.jpg?w=864&h=1080&fm=avif',
+  },
+];
+
+export const ALL_PRODUCTS = [...PRODUCTS_C1, ...PRODUCTS_C2, ...EXTRA_PRODUCTS];
 
 export const MEGA_MENUS = {
   men: {

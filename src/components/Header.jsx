@@ -104,13 +104,13 @@ export default function Header({
               </svg>
             </button>
 
-            <a href="#top" className="brand-logo" aria-label="Off-White Home">
+            <a href="#/" className="brand-logo" aria-label="Off-White Home">
               <span className="brand-logo__wordmark">
                 Off-White<sup>™</sup>
               </span>
             </a>
 
-            <a href="#lab-section" className="lab-logo" aria-label="L/AB c/o Off-White">
+            <a href="#/catalogue?category=lab" className="lab-logo" aria-label="L/AB c/o Off-White">
               <span className="lab-logo__main">L/AB</span>
               <span className="lab-logo__sub">c/o Off-White™</span>
             </a>
@@ -196,7 +196,7 @@ export default function Header({
                     {col.links.map((link) => (
                       <li key={link}>
                         <a
-                          href="#carousel-10x10"
+                          href={`#/catalogue?category=${encodeURIComponent(item.key)}&q=${encodeURIComponent(link)}`}
                           className="mega-menu__link"
                           onClick={() => setActiveMenu(null)}
                         >

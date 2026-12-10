@@ -294,7 +294,7 @@ export function MobileMenuDrawer({ isOpen, onClose }) {
               <div className="mobile-nav-group__title">{key.toUpperCase()}</div>
               <div className="mobile-nav-group__links">
                 {links.map((link) => (
-                  <a key={link} href="#carousel-10x10" onClick={onClose}>
+                  <a key={link} href={`#/catalogue?category=${encodeURIComponent(key)}&q=${encodeURIComponent(link)}`} onClick={onClose}>
                     {link}
                   </a>
                 ))}
