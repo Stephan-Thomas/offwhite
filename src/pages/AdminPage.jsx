@@ -144,7 +144,7 @@ export default function AdminPage({
 
   const clearLocalData = () => {
     if (!window.confirm('Clear local admin/store data (products, orders, wishlist, bag, settings)?')) return;
-    ['ow_products','ow_orders','ow_wishlist','ow_bag','ow_settings'].forEach((k) => localStorage.removeItem(k));
+    ['fdee_products','fdee_orders','fdee_wishlist','fdee_bag','fdee_settings'].forEach((k) => localStorage.removeItem(k));
     window.location.reload();
   };
 
@@ -263,7 +263,7 @@ export default function AdminPage({
                     </div>
                     <div className="admin-order__ship">
                       <div className="admin-order__meta"><strong>Ship to:</strong> {o.customer?.firstName} {o.customer?.lastName}, {o.shippingAddress?.address}, {o.shippingAddress?.city} {o.shippingAddress?.postcode}, {o.shippingAddress?.country}</div>
-                      <div className="admin-order__meta"><strong>Shipping:</strong> {o.shippingMethod} / <strong>Payment:</strong> {o.paymentMethod} {o.promoApplied ? `/ Promo: ${settings?.promoCode || 'OWEXTRA20'}` : ''}</div>
+                      <div className="admin-order__meta"><strong>Shipping:</strong> {o.shippingMethod} / <strong>Payment:</strong> {o.paymentMethod} {o.promoApplied ? `/ Promo: ${settings?.promoCode || 'FDEE20'}` : ''}</div>
                     </div>
                   </div>
                 </article>
@@ -384,7 +384,7 @@ export default function AdminPage({
               )}
             </div>
             <p className="admin-note" style={{marginTop:14}}>
-              To send me your logo so I can bake it into the project files, place the logo file in this folder and tell me the filename (or attach it in chat). Example: <code>C:\Users\Stephan\Documents\offwhite\public\logo.png</code>
+              To send me your logo so I can bake it into the project files, place the logo file in this folder and tell me the filename (or attach it in chat). Example: <code>C:\Users\Stephan\Documents\fdee\public\logo.png</code>
             </p>
           </section>
         </div>

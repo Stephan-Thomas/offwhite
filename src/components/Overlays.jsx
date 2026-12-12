@@ -70,7 +70,7 @@ export function SearchOverlay({ isOpen, onClose, products = ALL_PRODUCTS, wishli
 }
 
 /**
- * Slide-over shopping bag drawer with quantity controls and OWEXTRA20 promo code support.
+ * Slide-over shopping bag drawer with quantity controls and FDEE20 promo code support.
  */
 export function BagDrawer({
   isOpen,
@@ -83,7 +83,7 @@ export function BagDrawer({
   onApplyPromo,
   settings,
 }) {
-  const [promoInput, setPromoInput] = useState(promoApplied ? (settings?.promoCode || 'OWEXTRA20') : '');
+  const [promoInput, setPromoInput] = useState(promoApplied ? (settings?.promoCode || 'FDEE20') : '');
   const [checkoutNotice, setCheckoutNotice] = useState(false);
 
   const totalCount = bag.reduce((sum, item) => sum + item.qty, 0);
@@ -167,13 +167,13 @@ export function BagDrawer({
             className="bag-promo-form"
             onSubmit={(e) => {
               e.preventDefault();
-              onApplyPromo(promoInput.trim().toUpperCase() === String(settings?.promoCode || 'OWEXTRA20').toUpperCase());
+              onApplyPromo(promoInput.trim().toUpperCase() === String(settings?.promoCode || 'FDEE20').toUpperCase());
             }}
           >
             <input
               type="text"
               className="bag-promo-input"
-              placeholder={`PROMO CODE (${settings?.promoCode || 'OWEXTRA20'})`}
+              placeholder={`PROMO CODE (${settings?.promoCode || 'FDEE20'})`}
               value={promoInput}
               onChange={(e) => setPromoInput(e.target.value)}
             />
@@ -182,7 +182,7 @@ export function BagDrawer({
             </button>
           </form>
           {promoApplied && (
-            <div style={{ fontSize: '12px' }}>OWEXTRA20 APPLIED: -£{discount}</div>
+            <div style={{ fontSize: '12px' }}>FDEE20 APPLIED: -£{discount}</div>
           )}
           <div className="bag-subtotal-row">
             <span>SUBTOTAL</span>
@@ -413,7 +413,7 @@ export function PromoModal({ isOpen, onClose }) {
         <h2 className="promo-modal__title">EXTRA 20% OFF</h2>
         <p className="promo-modal__copy">Sale is live.</p>
         <p className="promo-modal__copy">
-          Enjoy <strong>Up to 35% Off + Extra 20%</strong> with code <strong>OWEXTRA20</strong>
+          Enjoy <strong>Up to 35% Off + Extra 20%</strong> with code <strong>FDEE20</strong>
         </p>
         <div className="promo-modal__actions">
           <a href="#carousel-10x10" className="ow-cta promo-modal__btn" onClick={onClose}>
@@ -458,7 +458,7 @@ export function CommunityModal({ isOpen, onClose }) {
         <div className="community-modal__grid">
           <div className="community-modal__media">
             <img
-              src="https://assets.contentsvc.com/offwhite/sha256/78533ca521878290737bf39095afd28a8bd2ab5bb0d39e122bb138d838a2eece/Nuovo_progetto_20260824T155928300.jpg?w=767&h=767&fm=avif"
+              src="https://placehold.co/900x1200/000000/9A0D1B?text=FDEE"
               alt="FDEE Community Editorial"
               onError={(e) => {
                 e.currentTarget.src = FALLBACK_SVG;
@@ -480,7 +480,7 @@ export function CommunityModal({ isOpen, onClose }) {
                   <input type="checkbox" defaultChecked /> FDEE
                 </label>
                 <label>
-                  <input type="checkbox" /> L/AB c/o FDEE
+                  <input type="checkbox" /> L/AB
                 </label>
               </div>
               <div className="community-modal__radios">

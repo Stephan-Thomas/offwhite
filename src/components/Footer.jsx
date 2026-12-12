@@ -1,14 +1,12 @@
 import { useState } from 'react';
-import { COUNTRIES } from '../data/catalog.js';
 import { ChevronIcon } from './Icons.jsx';
 
 /**
- * Footer featuring newsletter signup, navigation columns, locale selector, socials, and legal strip.
+ * Footer featuring newsletter signup, navigation columns, socials, and legal strip.
  */
 export default function Footer({ settings }) {
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState('');
-  const [countryIndex, setCountryIndex] = useState(0);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -54,13 +52,7 @@ export default function Footer({ settings }) {
           <div className="footer-brand-wordmark">
             {settings?.logoDataUrl ? <img src={settings.logoDataUrl} alt={brand} className="footer-brand-logo" /> : brand}
           </div>
-          <p className="footer-legal-note">
-            {brand} and L/AB c/o {brand} are trademarks owned by {brand} LLC.
-          </p>
-          <p className="footer-legal-note">
-            This website is independently operated by The Level S.r.l, and the seller of record for
-            all products and services offered through this website is Progetto 17 S.r.l.
-          </p>
+          <p className="footer-brand-tagline">Black excellence.</p>
         </div>
 
         <nav className="footer-col" aria-label="Help">
@@ -117,14 +109,10 @@ export default function Footer({ settings }) {
         <div className="footer-col footer-col--meta">
           <div className="footer-locale">
             <div className="footer-locale__row">
-              <span>Country:</span>
-              <button
-                type="button"
-                className="footer-locale__btn"
-                onClick={() => setCountryIndex((prev) => (prev + 1) % COUNTRIES.length)}
-              >
-                {COUNTRIES[countryIndex]}
-              </button>
+              <span>WhatsApp:</span>
+              <a className="footer-locale__btn" href="https://wa.me/2348145952818" target="_blank" rel="noopener noreferrer">
+                +234 814 595 2818
+              </a>
             </div>
             <div className="footer-locale__row">
               <span>Language:</span>
@@ -134,7 +122,7 @@ export default function Footer({ settings }) {
 
           <div className="footer-socials">
             <a
-              href="https://www.instagram.com/off____white/"
+              href="https://www.instagram.com/fdee_originals?hvrq=MWl6NW9ld3BzMHkzeA%3D%3D"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram"
@@ -146,7 +134,7 @@ export default function Footer({ settings }) {
               </svg>
             </a>
             <a
-              href="https://www.facebook.com/offwhitetrademarksymbol/"
+              href="https://www.facebook.com/fdeeclothing"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Facebook"
@@ -160,62 +148,24 @@ export default function Footer({ settings }) {
               </svg>
             </a>
             <a
-              href="https://www.tiktok.com/@off____white"
+              href="https://wa.me/2348145952818"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="TikTok"
+              aria-label="WhatsApp"
             >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-                <path
-                  d="M14.5 4V14.2C14.5 16.3 12.8 18 10.7 18C8.6 18 7 16.3 7 14.2C7 12.1 8.6 10.5 10.7 10.5C11.2 10.5 11.7 10.6 12.1 10.8V8.1C11.7 8 11.2 7.9 10.7 7.9C7.2 7.9 4.4 10.7 4.4 14.2C4.4 17.7 7.2 20.5 10.7 20.5C14.2 20.5 17 17.7 17 14.2V8.9C18.1 9.7 19.4 10.2 20.8 10.2V7.6C18.6 7.5 16.8 6 16.4 4H14.5Z"
-                  fill="currentColor"
-                />
-              </svg>
-            </a>
-            <a
-              href="https://x.com/OffWht"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="X"
-            >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-                <path
-                  d="M4 4L10.4 12.6L4 20H5.8L11.2 13.7L15.9 20H20L13.3 11L19.3 4H17.5L12.5 9.8L8.1 4H4Z"
-                  fill="currentColor"
-                />
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.1L3.5 20l3.8-0.9A8.8 8.8 0 1 0 12 3.2Z" stroke="currentColor" strokeWidth="1.5"/>
+                <path d="M9.2 8.7c.2-.4.4-.4.6-.4h.5c.2 0 .4 0 .6.5l.7 1.7c.1.2.1.4 0 .6l-.3.5c-.1.2-.3.4-.1.7.2.4.9 1.5 2.1 2.2 1 .6 1.4.5 1.7.3l.6-.7c.2-.2.4-.2.6-.1l1.6.8c.4.2.5.4.5.6 0 .3-.1.9-.5 1.3-.4.4-1 .7-2 .6-1.1-.1-2.5-.6-4.2-2.2-1.6-1.5-2.6-3.4-2.9-4.4-.2-1 .1-1.6.4-2Z" fill="currentColor"/>
               </svg>
             </a>
           </div>
-
-          <a
-            href="https://apps.apple.com/us/app/off-white/id6741060724"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="app-store-badge"
-            aria-label="Download on the App Store"
-          >
-            <svg width="18" height="22" viewBox="0 0 18 22" fill="none" aria-hidden="true">
-              <path
-                d="M14.7 11.6C14.7 9.1 16.7 7.9 16.8 7.8C15.6 6.1 13.8 5.9 13.2 5.8C11.7 5.6 10.2 6.7 9.5 6.7C8.7 6.7 7.6 5.8 6.4 5.8C4.8 5.8 3.3 6.7 2.5 8.2C0.8 11.1 2.1 15.4 3.7 17.7C4.5 18.8 5.4 20.1 6.7 20C7.9 20 8.4 19.2 9.8 19.2C11.2 19.2 11.6 20 12.9 20C14.2 20 15 18.9 15.8 17.7C16.7 16.4 17.1 15.1 17.1 15C17 15 14.7 14.1 14.7 11.6ZM12.2 4.2C12.9 3.4 13.3 2.3 13.2 1.2C12.2 1.2 11 1.9 10.3 2.7C9.7 3.4 9.2 4.5 9.3 5.6C10.4 5.7 11.5 5 12.2 4.2Z"
-                fill="currentColor"
-              />
-            </svg>
-            <span className="app-store-badge__text">
-              <small>Download on the</small>
-              <strong>App Store</strong>
-            </span>
-          </a>
         </div>
       </div>
 
       {/* Bottom Copyright Strip */}
-      <div className="footer-bottom">
-        <span>? 2026 {brand}</span>
-        <span>
-          Licensee: Progetto 17 S.r.l. Registered Office: Piazza Arcole, 4 - 20143 Milano, Italy.
-          Company Registration Number: 12228160961
-        </span>
-        <span>Site managed by The Level S.r.l</span>
+      <div className="footer-bottom footer-bottom--centered">
+        <span className="footer-excellence">Black excellence.</span>
+        <span className="footer-copy">? 2026 {brand}</span>
       </div>
     </footer>
   );

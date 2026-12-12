@@ -111,9 +111,9 @@ export default function Header({
               </span>
             </a>
 
-            <a href="#/catalogue?category=lab" className="lab-logo" aria-label="L/AB c/o FDEE">
+            <a href="#/catalogue?category=lab" className="lab-logo" aria-label="L/AB">
               <span className="lab-logo__main">L/AB</span>
-              <span className="lab-logo__sub">c/o FDEE™</span>
+              <span className="lab-logo__sub">FDEE™</span>
             </a>
           </div>
 

@@ -12,7 +12,6 @@ import {
   WishlistDrawer,
 } from './components/Overlays.jsx';
 import ProductCarousel from './components/ProductCarousel.jsx';
-import AppPromoSection from './components/AppPromoSection.jsx';
 import AdminPage from './pages/AdminPage.jsx';
 import CataloguePage from './pages/CataloguePage.jsx';
 import CheckoutPage from './pages/CheckoutPage.jsx';
@@ -52,13 +51,13 @@ function loadStoredArray(key) {
 export default function App() {
   const [route, setRoute] = useState(getRoute());
   const [promoDismissed, setPromoDismissed] = useState(false);
-  const [wishlist, setWishlist] = useState(() => loadStoredArray('ow_wishlist'));
-  const [bag, setBag] = useState(() => loadStoredArray('ow_bag'));
+  const [wishlist, setWishlist] = useState(() => loadStoredArray('fdee_wishlist'));
+  const [bag, setBag] = useState(() => loadStoredArray('fdee_bag'));
   const [promoApplied, setPromoApplied] = useState(false);
-  const [orders, setOrders] = useState(() => loadStoredArray('ow_orders'));
-  const [products, setProducts] = useState(() => loadStored('ow_products', ALL_PRODUCTS));
+  const [orders, setOrders] = useState(() => loadStoredArray('fdee_orders'));
+  const [products, setProducts] = useState(() => loadStored('fdee_products', ALL_PRODUCTS));
   const [settings, setSettings] = useState(() => {
-    const stored = loadStored('ow_settings', {});
+    const stored = loadStored('fdee_settings', {});
     const merged = { ...DEFAULT_SETTINGS, ...(stored && typeof stored === 'object' ? stored : {}) };
     // If no custom logo was saved, use the bundled default logo
     if (!merged.logoDataUrl) merged.logoDataUrl = DEFAULT_SETTINGS.logoDataUrl;
@@ -72,23 +71,23 @@ export default function App() {
   const [quickViewProduct, setQuickViewProduct] = useState(null);
 
   useEffect(() => {
-    localStorage.setItem('ow_wishlist', JSON.stringify(wishlist));
+    localStorage.setItem('fdee_wishlist', JSON.stringify(wishlist));
   }, [wishlist]);
 
   useEffect(() => {
-    localStorage.setItem('ow_bag', JSON.stringify(bag));
+    localStorage.setItem('fdee_bag', JSON.stringify(bag));
   }, [bag]);
 
   useEffect(() => {
-    localStorage.setItem('ow_orders', JSON.stringify(orders));
+    localStorage.setItem('fdee_orders', JSON.stringify(orders));
   }, [orders]);
 
   useEffect(() => {
-    localStorage.setItem('ow_products', JSON.stringify(products));
+    localStorage.setItem('fdee_products', JSON.stringify(products));
   }, [products]);
 
   useEffect(() => {
-    localStorage.setItem('ow_settings', JSON.stringify(settings));
+    localStorage.setItem('fdee_settings', JSON.stringify(settings));
   }, [settings]);
 
   useEffect(() => {
@@ -261,7 +260,7 @@ export default function App() {
         {/* Section 1: 10X10 Scott Mescudi Hero */}
         <FullHero
           id="scott-mescudi"
-          img="https://assets.contentsvc.com/offwhite/sha256/a3cfd27a46d601626b78dc9713b8f581386d17eecf3e22a5725eafa6b7090ec2/Nuovo_progetto_20261201T155629382.jpg?w=1600&h=750&fm=avif"
+          img="https://placehold.co/900x1200/000000/9A0D1B?text=FDEE"
           alt="Scott Kid Cudi Mescudi wearing FDEE 10x10 OOO Off Patch Sneakers"
           href="#/catalogue?collection=10x10"
           ctaPosition="mid"
@@ -297,13 +296,13 @@ export default function App() {
           id="eyewear-jewellery"
           panels={[
             {
-              img: 'https://assets.contentsvc.com/offwhite/sha256/2e7e7924f94f72ad3dc5ad2bda7acb833c43a6f8e6b59e64e88619fdfdeaabdf/HP_EYEWEAR.jpg?w=720&h=731&fm=avif',
+              img: 'https://placehold.co/900x1200/000000/9A0D1B?text=FDEE',
               alt: 'New Frames for the Season Eyewear Campaign',
               href: '#carousel-eyewear',
               ctaLabel: 'NEW FRAMES FOR THE SEASON',
             },
             {
-              img: 'https://assets.contentsvc.com/offwhite/sha256/96826ea52f2217cda0af421bc0a3ad41554c8b770979b627c4ee41b1ccb48eda/HP_jewellery.jpg?w=720&h=731&fm=avif',
+              img: 'https://placehold.co/900x1200/000000/9A0D1B?text=FDEE',
               alt: 'Fine Jewellery Collection',
               href: '#carousel-eyewear',
               ctaLabel: 'FINE JEWELLERY',
@@ -321,20 +320,20 @@ export default function App() {
           onQuickView={setQuickViewProduct}
         />
 
-        {/* Section 6: Double Hero - L/AB c/o FDEE */}
+        {/* Section 6: Double Hero - L/AB */}
         <DoubleHero
           id="lab-section"
           tall
           panels={[
             {
-              img: 'https://assets.contentsvc.com/offwhite/sha256/8b6f26848daa96de0156627b74f66d1864f19075afce65e6df66565a49b99d90/Nuovo_progetto_20261022T112400497.jpg?w=864&h=1080&fm=avif',
-              alt: 'Shop L/AB c/o FDEE Men',
+              img: 'https://placehold.co/900x1200/000000/9A0D1B?text=FDEE',
+              alt: 'Shop L/AB Men',
               href: '#carousel-10x10',
               ctaLabel: 'SHOP L/AB C/O FDEE™ MEN',
             },
             {
-              img: 'https://assets.contentsvc.com/offwhite/sha256/2fcb33d0aabab16047043b6a2e2e231f2e7ad876e670f43ea022de48b4f8841b/Nuovo_progetto_20261022T112429229.jpg?w=864&h=1080&fm=avif',
-              alt: 'Shop L/AB c/o FDEE Women',
+              img: 'https://placehold.co/900x1200/000000/9A0D1B?text=FDEE',
+              alt: 'Shop L/AB Women',
               href: '#carousel-eyewear',
               ctaLabel: 'SHOP L/AB C/O FDEE™ WOMEN',
             },
@@ -347,13 +346,13 @@ export default function App() {
           tall
           panels={[
             {
-              img: 'https://assets.contentsvc.com/offwhite/sha256/18e179a69f083dbc7399e30897efda8c0f4f42e69b150f1c558b0abf1b89ee6e/Nuovo_progetto_20261021T161011215.jpg?w=864&h=1080&fm=avif',
+              img: 'https://placehold.co/900x1200/000000/9A0D1B?text=FDEE',
               alt: 'Shop Boy Collection',
               href: '#carousel-10x10',
               ctaLabel: 'SHOP BOY',
             },
             {
-              img: 'https://assets.contentsvc.com/offwhite/sha256/591eb03b928edcf5db2093304c262b9d57648823f282914d88667e1e19d89cdc/Nuovo_progetto_20261021T160944860.jpg?w=864&h=1080&fm=avif',
+              img: 'https://placehold.co/900x1200/000000/9A0D1B?text=FDEE',
               alt: 'Shop Girl Collection',
               href: '#carousel-10x10',
               ctaLabel: 'SHOP GIRL',
@@ -361,8 +360,6 @@ export default function App() {
           ]}
         />
 
-        {/* Section 8: App Download Promo */}
-        <AppPromoSection />
         </>
         ) : page === 'catalogue' ? (
           <CataloguePage

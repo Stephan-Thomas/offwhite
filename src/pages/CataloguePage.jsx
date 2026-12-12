@@ -11,7 +11,8 @@ const CATEGORY_LABELS = {
   accessories: 'ACCESSORIES',
   kids: 'KIDS',
   brand: 'BRAND',
-  lab: 'L/AB',
+  studio: 'STUDIO',
+  lab: 'STUDIO',
   '10x10': '"10X10"',
 };
 

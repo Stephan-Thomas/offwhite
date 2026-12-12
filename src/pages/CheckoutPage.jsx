@@ -4,7 +4,7 @@ import { FALLBACK_SVG } from '../data/catalog.js';
 function money(n) { return `?${Number(n || 0)}`; }
 
 export default function CheckoutPage({ bag, products = [], promoApplied, onApplyPromo, onUpdateQty, onRemoveItem, onPlaceOrder, onClearBag, settings }) {
-  const [promoInput, setPromoInput] = useState(promoApplied ? (settings?.promoCode || 'OWEXTRA20') : '');
+  const [promoInput, setPromoInput] = useState(promoApplied ? (settings?.promoCode || 'FDEE20') : '');
   const [step, setStep] = useState('form'); // form | confirmed
   const [order, setOrder] = useState(null);
   const [form, setForm] = useState({
@@ -85,7 +85,7 @@ export default function CheckoutPage({ bag, products = [], promoApplied, onApply
           <div className="checkout-totals checkout-totals--confirm">
             <div className="checkout-totals__row"><span>SUBTOTAL</span><span>{money(order.subtotal)}</span></div>
             <div className="checkout-totals__row"><span>SHIPPING</span><span>{order.shippingCost === 0 ? 'FREE' : money(order.shippingCost)}</span></div>
-            {order.discount > 0 && <div className="checkout-totals__row"><span>DISCOUNT (OWEXTRA20)</span><span>-{money(order.discount)}</span></div>}
+            {order.discount > 0 && <div className="checkout-totals__row"><span>DISCOUNT (FDEE20)</span><span>-{money(order.discount)}</span></div>}
             <div className="checkout-totals__row checkout-totals__row--total"><span>TOTAL</span><span>{money(order.total)}</span></div>
           </div>
           <div className="checkout-confirmation__actions">
@@ -147,11 +147,11 @@ export default function CheckoutPage({ bag, products = [], promoApplied, onApply
             <div className="checkout-options checkout-options--stack">
               <label className={`checkout-option ${form.payment === 'card' ? 'is-selected' : ''}`}>
                 <input type="radio" name="payment" value="card" checked={form.payment==='card'} onChange={onChange} />
-                <span>Credit / Debit Card</span>
+                <span>Credit / Debit Card (Demo)</span>
               </label>
-              <label className={`checkout-option ${form.payment === 'paypal' ? 'is-selected' : ''}`}>
-                <input type="radio" name="payment" value="paypal" checked={form.payment==='paypal'} onChange={onChange} />
-                <span>PayPal (Demo)</span>
+              <label className={`checkout-option ${form.payment === 'bank' ? 'is-selected' : ''}`}>
+                <input type="radio" name="payment" value="bank" checked={form.payment==='bank'} onChange={onChange} />
+                <span>Bank Transfer (Demo)</span>
               </label>
             </div>
             {form.payment === 'card' && (
@@ -196,10 +196,10 @@ export default function CheckoutPage({ bag, products = [], promoApplied, onApply
           )}
 
           <div className="bag-promo-form checkout-promo">
-            <input className="bag-promo-input" value={promoInput} onChange={(e)=>setPromoInput(e.target.value)} placeholder={`PROMO CODE (${settings?.promoCode || 'OWEXTRA20'})`} />
-            <button type="button" className="ow-cta bag-promo-btn" onClick={() => onApplyPromo(promoInput.trim().toUpperCase() === String(settings?.promoCode || 'OWEXTRA20').toUpperCase())}>APPLY</button>
+            <input className="bag-promo-input" value={promoInput} onChange={(e)=>setPromoInput(e.target.value)} placeholder={`PROMO CODE (${settings?.promoCode || 'FDEE20'})`} />
+            <button type="button" className="ow-cta bag-promo-btn" onClick={() => onApplyPromo(promoInput.trim().toUpperCase() === String(settings?.promoCode || 'FDEE20').toUpperCase())}>APPLY</button>
           </div>
-          {promoApplied && <p className="checkout-promo-applied">{settings?.promoCode || 'OWEXTRA20'} APPLIED (-{Number(settings?.promoDiscountPercent ?? 20)}%)</p>}
+          {promoApplied && <p className="checkout-promo-applied">{settings?.promoCode || 'FDEE20'} APPLIED (-{Number(settings?.promoDiscountPercent ?? 20)}%)</p>}
 
           <div className="checkout-totals">
             <div className="checkout-totals__row"><span>SUBTOTAL</span><span>{money(subtotal)}</span></div>
