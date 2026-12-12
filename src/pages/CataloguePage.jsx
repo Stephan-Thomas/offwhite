@@ -3,47 +3,40 @@ import ProductCard from '../components/ProductCard.jsx';
 
 const CATEGORY_LABELS = {
   sale: 'SALE',
-  gifting: 'FOR GIFTING',
   'new-in': 'NEW IN',
   men: 'MEN',
   women: 'WOMEN',
-  trainers: 'TRAINERS',
   accessories: 'ACCESSORIES',
-  kids: 'KIDS',
+  outerwear: 'OUTERWEAR',
+  essentials: 'ESSENTIALS',
   brand: 'BRAND',
   studio: 'STUDIO',
-  lab: 'STUDIO',
-  '10x10': '"10X10"',
 };
 
-function matchesCategory(product, category, collection) {
+function matchesCategory(product, category) {
   const c = (category || '').toLowerCase();
-  const col = (collection || '').toLowerCase();
-  const hay = `${product.badge || ''} ${product.title || ''} ${product.category || ''}`.toLowerCase();
-  if (col === '10x10') return /10x10|scott mescudi/.test(hay);
+  const hay = `${product.badge || ''} ${product.title || ''} ${product.category || ''} ${product.colorway || ''}`.toLowerCase();
   if (!c) return true;
   if (c === 'sale') return !!product.discount || /sale/.test((product.badge || '').toLowerCase());
-  if (c === 'new-in') return /new/.test((product.badge || '').toLowerCase()) || /ss26|fw26/.test((product.season || '').toLowerCase());
-  if (c === 'gifting') return /jewellery|jewelry|ring|bracelet|necklace|sunglasses|bag|sneakers/.test((product.title || '').toLowerCase());
-  if (c === 'trainers') return product.category === 'trainers' || /sneakers|trainer/.test(hay);
-  if (c === 'lab') return /lab|out of office|be right back/.test(hay);
-  if (c === 'accessories') return product.category === 'accessories' || /sunglasses|necklace|ring|bracelet|bag|belt|cap|watch/.test((product.title || '').toLowerCase());
-  if (c === 'kids') return product.category === 'kids' || /kid/.test(hay);
-  if (c === 'men') return product.category === 'men' || /t-shirt|sneakers|shirt|hoodie|pants/.test((product.title || '').toLowerCase());
-  if (c === 'women') return product.category === 'women' || /dress|bag|sunglasses|jewellery|jewelry|ring|necklace|bracelet/.test((product.title || '').toLowerCase());
+  if (c === 'new-in') return /new|restocked|featured|trending/.test((product.badge || '').toLowerCase());
+  if (c === 'essentials') return /essential|tee|cap|minimal|classic/.test(hay);
+  if (c === 'outerwear') return /hoodie|jacket|outerwear|layered/.test(hay);
+  if (c === 'accessories') return product.category === 'accessories' || /cap|bag|belt|sock|accessor/.test(hay);
+  if (c === 'men') return product.category === 'men';
+  if (c === 'women') return product.category === 'women';
+  if (c === 'studio' || c === 'brand') return true;
   return true;
 }
 
 export default function CataloguePage({ route, products = [], wishlist, onToggleWishlist, onQuickView, onAddToBag, settings }) {
   const params = route.params;
   const category = params.get('category') || '';
-  const collection = params.get('collection') || '';
   const qFromUrl = params.get('q') || '';
   const [query, setQuery] = useState(qFromUrl);
   const [sort, setSort] = useState('featured');
   const [sizeFilter, setSizeFilter] = useState('all');
 
-  useEffect(() => { setQuery(qFromUrl); }, [qFromUrl, category, collection]);
+  useEffect(() => { setQuery(qFromUrl); }, [qFromUrl, category]);
 
   const sizes = useMemo(() => {
     const set = new Set();
@@ -52,7 +45,7 @@ export default function CataloguePage({ route, products = [], wishlist, onToggle
   }, [products]);
 
   const filtered = useMemo(() => {
-    let items = products.filter((p) => matchesCategory(p, category, collection));
+    let items = products.filter((p) => matchesCategory(p, category));
     const q = query.trim().toLowerCase();
     if (q) {
       items = items.filter((p) => [p.title, p.colorway, p.badge, p.season, p.category, p.id].filter(Boolean).join(' ').toLowerCase().includes(q));
@@ -66,7 +59,7 @@ export default function CataloguePage({ route, products = [], wishlist, onToggle
     return items;
   }, [products, category, collection, query, sort, sizeFilter]);
 
-  const title = collection === '10x10' ? '"10X10"' : (CATEGORY_LABELS[category] || 'CATALOGUE');
+  const title = CATEGORY_LABELS[category] || 'CATALOGUE';
 
   return (
     <div className="catalogue-page">

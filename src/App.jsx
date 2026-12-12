@@ -55,12 +55,24 @@ export default function App() {
   const [bag, setBag] = useState(() => loadStoredArray('fdee_bag'));
   const [promoApplied, setPromoApplied] = useState(false);
   const [orders, setOrders] = useState(() => loadStoredArray('fdee_orders'));
-  const [products, setProducts] = useState(() => loadStored('fdee_products', ALL_PRODUCTS));
+  const [products, setProducts] = useState(() => {
+    const stored = loadStored('fdee_products', null);
+    if (Array.isArray(stored) && stored.length > 0) {
+      const looksOld = stored.some((p) => /offwhite|scott mescudi|jitney|arrow logo t-shirt/i.test(JSON.stringify(p).toLowerCase()));
+      if (!looksOld) return stored;
+    }
+    return ALL_PRODUCTS;
+  });
   const [settings, setSettings] = useState(() => {
     const stored = loadStored('fdee_settings', {});
     const merged = { ...DEFAULT_SETTINGS, ...(stored && typeof stored === 'object' ? stored : {}) };
     // If no custom logo was saved, use the bundled default logo
     if (!merged.logoDataUrl) merged.logoDataUrl = DEFAULT_SETTINGS.logoDataUrl;
+    // migrate old defaults
+    if (!merged.brandName || /off\s*-?\s*white/i.test(merged.brandName)) merged.brandName = 'FDEE';
+    if (/scott|kid cudi|mescudi/i.test(String(merged.heroCta || '')) || /off/i.test(String(merged.brandName || ''))) merged.heroCta = DEFAULT_SETTINGS.heroCta;
+    if (/owextra20/i.test(String(merged.announcement || '')) || /off-white/i.test(String(merged.announcement || ''))) merged.announcement = DEFAULT_SETTINGS.announcement;
+    if (/owextra20/i.test(String(merged.promoCode || ''))) merged.promoCode = DEFAULT_SETTINGS.promoCode;
     return merged;
   });
 
@@ -254,113 +266,113 @@ export default function App() {
         settings={settings}
       />
 
-      <main id="top" className={`page-main ${promoDismissed ? 'page-main--promo-dismissed' : ''}`}>
+      <main id={`top`} className={`page-main ${promoDismissed ? 'page-main--promo-dismissed' : ''}`}>
         {isHome ? (
         <>
-        {/* Section 1: 10X10 Scott Mescudi Hero */}
+        {/* Section 1: Hero */}
         <FullHero
-          id="scott-mescudi"
-          img="https://placehold.co/900x1200/000000/9A0D1B?text=FDEE"
-          alt="Scott Kid Cudi Mescudi wearing FDEE 10x10 OOO Off Patch Sneakers"
-          href="#/catalogue?collection=10x10"
+          id="hero-main"
+          img="/photos/photo_14_2026-12-12_08-12-50.jpg"
+          alt="FDEE Elevated Everyday Look streetwear"
+          href="#/catalogue?category=new-in"
           ctaPosition="mid"
-          ctas={[{ label: settings.heroCta || '"SNEAKERS" C/O SCOTT "KID CUDI" MESCUDI', href: '#/catalogue?collection=10x10', animated: true }]}
+          ctas={[{ label: settings.heroCta || 'SHOP THE NEW FDEE COLLECTION', href: '#/catalogue?category=new-in', animated: true }]}
         />
 
-        {/* Section 2: 10X10 Product Carousel */}
+        {/* Section 2: New In Carousel */}
         <ProductCarousel
-          id="carousel-10x10"
-          ariaLabel="10X10 Scott Mescudi Collection"
-          products={products.filter((p) => /10x10|scott mescudi/i.test((p.badge||'') + ' ' + p.title)).slice(0, 8) || []}
+          id="carousel-new-in"
+          ariaLabel="New In Collection"
+          products={products.slice(0, 8)}
           wishlist={wishlist}
           onToggleWishlist={toggleWishlist}
           onQuickView={setQuickViewProduct}
         />
 
-        {/* Section 3: Holiday Gifting Editorial Banner */}
+        {/* Section 3: Campaign Banner */}
         <FullHero
-          id="gifting"
+          id="campaign"
           variantClass="hero-full--gifting"
-          img="https://videodelivery.net/6320850f087f29caf93033826703465a/thumbnails/thumbnail.jpg?width=1600"
-          alt="FDEE Holiday Gifting Artwork"
-          href="#carousel-eyewear"
+          img="/photos/photo_10_2026-12-12_08-12-50.jpg"
+          alt="FDEE Essential Tee Look campaign"
+          href="#/catalogue?category=men"
           ctaPosition="bottom"
           ctas={[
-            { label: 'GIFTS FOR HIM', href: '#carousel-eyewear' },
-            { label: 'GIFTS FOR HER', href: '#carousel-eyewear' },
+            { label: 'SHOP MEN', href: '#/catalogue?category=men' },
+            { label: 'SHOP WOMEN', href: '#/catalogue?category=women' },
           ]}
         />
 
-        {/* Section 4: Double Hero - Eyewear & Fine Jewellery */}
+        {/* Section 4: Double Hero */}
         <DoubleHero
-          id="eyewear-jewellery"
+          id="featured-collections"
           panels={[
             {
-              img: 'https://placehold.co/900x1200/000000/9A0D1B?text=FDEE',
-              alt: 'New Frames for the Season Eyewear Campaign',
-              href: '#carousel-eyewear',
-              ctaLabel: 'NEW FRAMES FOR THE SEASON',
+              img: '/photos/photo_3_2026-12-12_08-12-50.jpg',
+              alt: 'FDEE Statement Hoodie in black and carmine',
+              href: '#/catalogue?category=men',
+              ctaLabel: 'STATEMENT HOODIES',
             },
             {
-              img: 'https://placehold.co/900x1200/000000/9A0D1B?text=FDEE',
-              alt: 'Fine Jewellery Collection',
-              href: '#carousel-eyewear',
-              ctaLabel: 'FINE JEWELLERY',
+              img: '/photos/photo_4_2026-12-12_08-12-50.jpg',
+              alt: 'FDEE Street Luxe Co-ord in neutral and black',
+              href: '#/catalogue?category=women',
+              ctaLabel: 'STREET LUXE SETS',
             },
           ]}
         />
 
-        {/* Section 5: Eyewear & Fine Jewellery Carousel */}
+        {/* Section 5: Essentials Carousel */}
         <ProductCarousel
-          id="carousel-eyewear"
-          ariaLabel="Eyewear and Fine Jewellery"
-          products={products.filter((p) => /eyewear|sunglasses|jewellery|jewelry|ring|necklace|bracelet/i.test((p.category||'') + ' ' + p.title + ' ' + (p.badge||''))).slice(0, 8)}
+          id="carousel-essentials"
+          ariaLabel="FDEE Essentials"
+          products={products.slice(8, 16)}
           wishlist={wishlist}
           onToggleWishlist={toggleWishlist}
           onQuickView={setQuickViewProduct}
         />
 
-        {/* Section 6: Double Hero - L/AB */}
+        {/* Section 6: Double Hero */}
         <DoubleHero
-          id="lab-section"
+          id="street-edit"
           tall
           panels={[
             {
-              img: 'https://placehold.co/900x1200/000000/9A0D1B?text=FDEE',
-              alt: 'Shop L/AB Men',
-              href: '#carousel-10x10',
-              ctaLabel: 'SHOP L/AB C/O FDEE™ MEN',
+              img: '/photos/photo_11_2026-12-12_08-12-50.jpg',
+              alt: 'FDEE Urban Layered Fit in grey and black',
+              href: '#/catalogue?category=men',
+              ctaLabel: 'URBAN LAYERED FITS',
             },
             {
-              img: 'https://placehold.co/900x1200/000000/9A0D1B?text=FDEE',
-              alt: 'Shop L/AB Women',
-              href: '#carousel-eyewear',
-              ctaLabel: 'SHOP L/AB C/O FDEE™ WOMEN',
+              img: '/photos/photo_15_2026-12-12_08-12-50.jpg',
+              alt: 'FDEE Clean Luxe Outfit in off-white and black',
+              href: '#/catalogue?category=women',
+              ctaLabel: 'CLEAN LUXE LOOKS',
             },
           ]}
         />
 
-        {/* Section 7: Double Hero - Kids (Boy & Girl) */}
+        {/* Section 7: Double Hero */}
         <DoubleHero
-          id="kids-section"
+          id="signature-edit"
           tall
           panels={[
             {
-              img: 'https://placehold.co/900x1200/000000/9A0D1B?text=FDEE',
-              alt: 'Shop Boy Collection',
-              href: '#carousel-10x10',
-              ctaLabel: 'SHOP BOY',
+              img: '/photos/photo_6_2026-12-12_08-12-50.jpg',
+              alt: 'FDEE Dark Mode Hoodie in black and red',
+              href: '#/catalogue?category=outerwear',
+              ctaLabel: 'DARK MODE OUTERWEAR',
             },
             {
-              img: 'https://placehold.co/900x1200/000000/9A0D1B?text=FDEE',
-              alt: 'Shop Girl Collection',
-              href: '#carousel-10x10',
-              ctaLabel: 'SHOP GIRL',
+              img: '/photos/photo_17_2026-12-12_08-12-50.jpg',
+              alt: 'FDEE Minimal Statement Look in grey and carmine',
+              href: '#/catalogue?category=essentials',
+              ctaLabel: 'MINIMAL STATEMENTS',
             },
           ]}
         />
 
-        </>
+</>
         ) : page === 'catalogue' ? (
           <CataloguePage
             route={route}
