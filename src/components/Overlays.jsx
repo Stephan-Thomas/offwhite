@@ -3,28 +3,22 @@ import { ALL_PRODUCTS, FALLBACK_SVG, MEGA_MENUS } from '../data/catalog.js';
 import { CloseIcon, SearchIcon } from './Icons.jsx';
 import ProductCard from './ProductCard.jsx';
 
-/**
- * Full-screen product search overlay.
- */
 export function SearchOverlay({ isOpen, onClose, products = ALL_PRODUCTS, wishlist, onToggleWishlist, onQuickView }) {
   const [query, setQuery] = useState('');
   const inputRef = useRef(null);
 
   useEffect(() => {
-    if (isOpen) {
-      setTimeout(() => inputRef.current?.focus(), 50);
-    }
+    if (isOpen) setTimeout(() => inputRef.current?.focus(), 50);
   }, [isOpen]);
 
   if (!isOpen) return null;
 
   const q = query.trim().toLowerCase();
   const matches = q
-    ? products.filter(
-        (p) =>
-          (p.title || '').toLowerCase().includes(q) ||
-          (p.colorway || '').toLowerCase().includes(q) ||
-          (p.badge || '').toLowerCase().includes(q)
+    ? products.filter((p) =>
+        (p.title || '').toLowerCase().includes(q) ||
+        (p.colorway || '').toLowerCase().includes(q) ||
+        (p.badge || '').toLowerCase().includes(q)
       )
     : products;
 
@@ -69,9 +63,6 @@ export function SearchOverlay({ isOpen, onClose, products = ALL_PRODUCTS, wishli
   );
 }
 
-/**
- * Slide-over shopping bag drawer with quantity controls and FDEE20 promo code support.
- */
 export function BagDrawer({
   isOpen,
   onClose,
@@ -84,7 +75,6 @@ export function BagDrawer({
   settings,
 }) {
   const [promoInput, setPromoInput] = useState(promoApplied ? (settings?.promoCode || 'FDEE20') : '');
-  const [checkoutNotice, setCheckoutNotice] = useState(false);
 
   const totalCount = bag.reduce((sum, item) => sum + item.qty, 0);
   const subtotal = bag.reduce((sum, item) => {
@@ -95,11 +85,7 @@ export function BagDrawer({
   const total = subtotal - discount;
 
   return (
-    <aside
-      className={`drawer ${isOpen ? 'is-open' : ''}`}
-      aria-hidden={!isOpen}
-      aria-label="Shopping Bag"
-    >
+    <aside className={`drawer ${isOpen ? 'is-open' : ''}`} aria-hidden={!isOpen} aria-label="Shopping Bag">
       <div className="drawer__header">
         <h3>SHOPPING BAG ({totalCount})</h3>
         <button type="button" className="icon-btn" aria-label="Close bag" onClick={onClose}>
@@ -119,40 +105,16 @@ export function BagDrawer({
                 <img
                   src={product.img}
                   alt={product.title}
-                  onError={(e) => {
-                    e.currentTarget.src = FALLBACK_SVG;
-                  }}
+                  onError={(e) => { e.currentTarget.src = FALLBACK_SVG; }}
                 />
                 <div>
                   <div className="bag-item__title">{product.title}</div>
-                  <div className="bag-item__meta">
-                    SIZE: {item.size} · £{product.price}
-                  </div>
+                  <div className="bag-item__meta">SIZE: {item.size} ? ?{product.price}</div>
                   <div className="bag-item__controls">
-                    <button
-                      type="button"
-                      className="qty-btn"
-                      aria-label="Decrease quantity"
-                      onClick={() => onUpdateQty(idx, -1)}
-                    >
-                      -
-                    </button>
+                    <button type="button" className="qty-btn" aria-label="Decrease quantity" onClick={() => onUpdateQty(idx, -1)}>-</button>
                     <span>{item.qty}</span>
-                    <button
-                      type="button"
-                      className="qty-btn"
-                      aria-label="Increase quantity"
-                      onClick={() => onUpdateQty(idx, 1)}
-                    >
-                      +
-                    </button>
-                    <button
-                      type="button"
-                      className="remove-btn"
-                      onClick={() => onRemoveItem(idx)}
-                    >
-                      Remove
-                    </button>
+                    <button type="button" className="qty-btn" aria-label="Increase quantity" onClick={() => onUpdateQty(idx, 1)}>+</button>
+                    <button type="button" className="remove-btn" onClick={() => onRemoveItem(idx)}>Remove</button>
                   </div>
                 </div>
               </div>
@@ -177,44 +139,25 @@ export function BagDrawer({
               value={promoInput}
               onChange={(e) => setPromoInput(e.target.value)}
             />
-            <button type="submit" className="ow-cta bag-promo-btn">
-              APPLY
-            </button>
+            <button type="submit" className="ow-cta bag-promo-btn">APPLY</button>
           </form>
-          {promoApplied && (
-            <div style={{ fontSize: '12px' }}>FDEE20 APPLIED: -£{discount}</div>
-          )}
+          {promoApplied && <div style={{ fontSize: '12px' }}>PROMO APPLIED: -?{discount}</div>}
           <div className="bag-subtotal-row">
             <span>SUBTOTAL</span>
-            <span>£{total}</span>
+            <span>?{total}</span>
           </div>
-          <button
-            type="button"
-            className="ow-cta"
-            style={{ width: '100%', textAlign: 'center' }}
-            onClick={() => setCheckoutNotice(true)}
-          >
+          <a href="#/checkout" className="ow-cta" style={{ width: '100%', textAlign: 'center', display: 'block' }} onClick={onClose}>
             PROCEED TO CHECKOUT
-          </button>
-          {checkoutNotice && (
-            <p style={{ fontSize: '12px' }}>DEMO CHECKOUT READY — ORDER SUMMARY PREPARED.</p>
-          )}
+          </a>
         </div>
       )}
     </aside>
   );
 }
 
-/**
- * Slide-over wishlist drawer.
- */
 export function WishlistDrawer({ isOpen, onClose, wishlist, products = ALL_PRODUCTS, onToggleWishlist, onAddToBag }) {
   return (
-    <aside
-      className={`drawer ${isOpen ? 'is-open' : ''}`}
-      aria-hidden={!isOpen}
-      aria-label="Wishlist"
-    >
+    <aside className={`drawer ${isOpen ? 'is-open' : ''}`} aria-hidden={!isOpen} aria-label="Wishlist">
       <div className="drawer__header">
         <h3>WISHLIST ({wishlist.length})</h3>
         <button type="button" className="icon-btn" aria-label="Close wishlist" onClick={onClose}>
@@ -230,36 +173,19 @@ export function WishlistDrawer({ isOpen, onClose, wishlist, products = ALL_PRODU
             if (!product) return null;
             return (
               <div key={id} className="bag-item">
-                <img
-                  src={product.img}
-                  alt={product.title}
-                  onError={(e) => {
-                    e.currentTarget.src = FALLBACK_SVG;
-                  }}
-                />
+                <img src={product.img} alt={product.title} onError={(e) => { e.currentTarget.src = FALLBACK_SVG; }} />
                 <div>
                   <div className="bag-item__title">{product.title}</div>
-                  <div className="bag-item__meta">£{product.price}</div>
+                  <div className="bag-item__meta">?{product.price}</div>
                   <div className="bag-item__controls">
                     {product.soldOut ? (
                       <span style={{ fontSize: '12px' }}>SOLD OUT</span>
                     ) : (
-                      <button
-                        type="button"
-                        className="ow-cta"
-                        style={{ padding: '6px 10px', fontSize: '11px' }}
-                        onClick={() => onAddToBag(product.id, product.sizes[0])}
-                      >
+                      <button type="button" className="ow-cta" style={{ padding: '6px 10px', fontSize: '11px' }} onClick={() => onAddToBag(product.id, product.sizes?.[0] || 'M')}>
                         ADD TO BAG
                       </button>
                     )}
-                    <button
-                      type="button"
-                      className="remove-btn"
-                      onClick={() => onToggleWishlist(product.id)}
-                    >
-                      Remove
-                    </button>
+                    <button type="button" className="remove-btn" onClick={() => onToggleWishlist(product.id)}>Remove</button>
                   </div>
                 </div>
               </div>
@@ -271,17 +197,10 @@ export function WishlistDrawer({ isOpen, onClose, wishlist, products = ALL_PRODU
   );
 }
 
-/**
- * Slide-over mobile navigation drawer.
- */
 export function MobileMenuDrawer({ isOpen, onClose }) {
-  const sections = ['men', 'women', 'trainers', 'accessories', 'kids', 'brand', 'lab'];
+  const sections = ['new-in', 'men', 'women', 'accessories', 'outerwear', 'essentials', 'sale', 'brand'].filter((k) => MEGA_MENUS[k]);
   return (
-    <aside
-      className={`drawer drawer--left ${isOpen ? 'is-open' : ''}`}
-      aria-hidden={!isOpen}
-      aria-label="Mobile Navigation"
-    >
+    <aside className={`drawer drawer--left ${isOpen ? 'is-open' : ''}`} aria-hidden={!isOpen} aria-label="Mobile Navigation">
       <div className="drawer__header">
         <h3>MENU</h3>
         <button type="button" className="icon-btn" aria-label="Close menu" onClick={onClose}>
@@ -290,15 +209,13 @@ export function MobileMenuDrawer({ isOpen, onClose }) {
       </div>
       <div className="drawer__body">
         {sections.map((key) => {
-          const links = MEGA_MENUS[key].columns.flatMap((c) => c.links.slice(0, 4));
+          const links = (MEGA_MENUS[key]?.columns || []).flatMap((c) => c.links.slice(0, 4));
           return (
             <div key={key} className="mobile-nav-group">
-              <div className="mobile-nav-group__title">{key.toUpperCase()}</div>
+              <div className="mobile-nav-group__title">{key.replace('-', ' ').toUpperCase()}</div>
               <div className="mobile-nav-group__links">
                 {links.map((link) => (
-                  <a key={link} href={`#/catalogue?category=${encodeURIComponent(key)}&q=${encodeURIComponent(link)}`} onClick={onClose}>
-                    {link}
-                  </a>
+                  <a key={link} href={`#/catalogue?category=${encodeURIComponent(key)}`} onClick={onClose}>{link}</a>
                 ))}
               </div>
             </div>
@@ -309,82 +226,42 @@ export function MobileMenuDrawer({ isOpen, onClose }) {
   );
 }
 
-/**
- * Product quick-view modal with size selection and Add to Bag action.
- */
 export function ProductQuickViewModal({ product, onClose, onAddToBag }) {
   const [selectedSize, setSelectedSize] = useState(product?.sizes?.[0] || '');
-
-  useEffect(() => {
-    setSelectedSize(product?.sizes?.[0] || '');
-  }, [product]);
-
+  useEffect(() => { setSelectedSize(product?.sizes?.[0] || ''); }, [product]);
   if (!product) return null;
 
   return (
     <div className="modal-overlay" role="dialog" aria-modal="true" onClick={onClose}>
       <div className="modal-card modal-card--product" onClick={(e) => e.stopPropagation()}>
-        <button
-          type="button"
-          className="modal-close"
-          aria-label="Close product modal"
-          onClick={onClose}
-        >
+        <button type="button" className="modal-close" aria-label="Close product modal" onClick={onClose}>
           <CloseIcon />
         </button>
         <div className="product-modal__content">
-          <img
-            src={product.img}
-            alt={product.title}
-            onError={(e) => {
-              e.currentTarget.src = FALLBACK_SVG;
-            }}
-          />
+          <img src={product.img} alt={product.title} onError={(e) => { e.currentTarget.src = FALLBACK_SVG; }} />
           <div className="product-modal__info">
-            <div style={{ fontSize: '12px' }}>
-              {product.badge || product.season || 'FDEE™'}
-            </div>
+            <div style={{ fontSize: '12px' }}>{product.badge || product.season || 'FDEE'}</div>
             <h2 className="product-modal__title">{product.title}</h2>
             <div style={{ fontSize: '12px' }}>COLORWAY: {product.colorway}</div>
             <div className="product-card__price-row" style={{ fontSize: '16px' }}>
-              <span>£{product.price}</span>
-              {product.oldPrice && (
-                <span className="product-card__old-price">£{product.oldPrice}</span>
-              )}
+              <span>?{product.price}</span>
+              {product.oldPrice && <span className="product-card__old-price">?{product.oldPrice}</span>}
               {product.discount && <span>({product.discount})</span>}
             </div>
             <div>
               <div style={{ fontSize: '12px', marginBottom: '8px' }}>SELECT SIZE</div>
               <div className="product-modal__sizes">
-                {product.sizes.map((sz) => (
-                  <button
-                    key={sz}
-                    type="button"
-                    className={`size-pill ${selectedSize === sz ? 'is-selected' : ''}`}
-                    onClick={() => setSelectedSize(sz)}
-                  >
+                {(product.sizes || []).map((sz) => (
+                  <button key={sz} type="button" className={`size-pill ${selectedSize === sz ? 'is-selected' : ''}`} onClick={() => setSelectedSize(sz)}>
                     {sz}
                   </button>
                 ))}
               </div>
             </div>
             {product.soldOut ? (
-              <button
-                type="button"
-                className="ow-cta"
-                disabled
-                style={{ opacity: 0.6, cursor: 'not-allowed' }}
-              >
-                SOLD OUT
-              </button>
+              <button type="button" className="ow-cta" disabled style={{ opacity: 0.6, cursor: 'not-allowed' }}>SOLD OUT</button>
             ) : (
-              <button
-                type="button"
-                className="ow-cta"
-                onClick={() => onAddToBag(product.id, selectedSize)}
-              >
-                ADD TO BAG
-              </button>
+              <button type="button" className="ow-cta" onClick={() => onAddToBag(product.id, selectedSize)}>ADD TO BAG</button>
             )}
           </div>
         </div>
@@ -393,107 +270,52 @@ export function ProductQuickViewModal({ product, onClose, onAddToBag }) {
   );
 }
 
-/**
- * Sale promo modal ("EXTRA 20% OFF").
- */
 export function PromoModal({ isOpen, onClose }) {
   if (!isOpen) return null;
-
   return (
     <div className="modal-overlay" role="dialog" aria-modal="true" onClick={onClose}>
       <div className="modal-card modal-card--promo" onClick={(e) => e.stopPropagation()}>
-        <button
-          type="button"
-          className="modal-close"
-          aria-label="Close promo modal"
-          onClick={onClose}
-        >
+        <button type="button" className="modal-close" aria-label="Close promo modal" onClick={onClose}>
           <CloseIcon />
         </button>
-        <h2 className="promo-modal__title">EXTRA 20% OFF</h2>
-        <p className="promo-modal__copy">Sale is live.</p>
-        <p className="promo-modal__copy">
-          Enjoy <strong>Up to 35% Off + Extra 20%</strong> with code <strong>FDEE20</strong>
-        </p>
+        <h2 className="promo-modal__title">FDEE DROP</h2>
+        <p className="promo-modal__copy">Fresh looks. Black excellence.</p>
+        <p className="promo-modal__copy">Use code <strong>FDEE20</strong> for 20% off (demo).</p>
         <div className="promo-modal__actions">
-          <a href="#carousel-10x10" className="ow-cta promo-modal__btn" onClick={onClose}>
-            Shop Men
-          </a>
-          <a href="#carousel-eyewear" className="ow-cta promo-modal__btn" onClick={onClose}>
-            Shop Women
-          </a>
+          <a href="#/catalogue?category=men" className="ow-cta promo-modal__btn" onClick={onClose}>Shop Men</a>
+          <a href="#/catalogue?category=women" className="ow-cta promo-modal__btn" onClick={onClose}>Shop Women</a>
         </div>
-        <p className="promo-modal__footnote">*Exclusions apply.</p>
       </div>
     </div>
   );
 }
 
-/**
- * FDEE™ Community / Account signup modal.
- */
 export function CommunityModal({ isOpen, onClose }) {
   const [email, setEmail] = useState('');
   const [submittedMsg, setSubmittedMsg] = useState('');
-
   if (!isOpen) return null;
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    setSubmittedMsg('WELCOME TO THE FDEE™ COMMUNITY. USE CODE OW10 AT CHECKOUT.');
+    setSubmittedMsg('WELCOME TO THE FDEE COMMUNITY.');
     setEmail('');
   };
 
   return (
     <div className="modal-overlay" role="dialog" aria-modal="true" onClick={onClose}>
       <div className="modal-card modal-card--community" onClick={(e) => e.stopPropagation()}>
-        <button
-          type="button"
-          className="modal-close"
-          aria-label="Close community modal"
-          onClick={onClose}
-        >
+        <button type="button" className="modal-close" aria-label="Close community modal" onClick={onClose}>
           <CloseIcon />
         </button>
         <div className="community-modal__grid">
           <div className="community-modal__media">
-            <img
-              src="https://placehold.co/900x1200/000000/9A0D1B?text=FDEE"
-              alt="FDEE Community Editorial"
-              onError={(e) => {
-                e.currentTarget.src = FALLBACK_SVG;
-              }}
-            />
+            <img src="/photos/photo_14_2026-12-12_08-12-50.jpg" alt="FDEE Community Editorial" onError={(e) => { e.currentTarget.src = FALLBACK_SVG; }} />
           </div>
           <div className="community-modal__form-pane">
-            <h3>JOIN THE FDEE™ COMMUNITY</h3>
-            <p>
-              Join our mailing list and enjoy 10% off your first order. Stay up to date with new
-              arrivals, promotions and events from FDEE™.
-            </p>
-            <div className="community-modal__wordmark">
-              FDEE<sup>™</sup>
-            </div>
+            <h3>JOIN THE FDEE COMMUNITY</h3>
+            <p>Join our mailing list for new drops, promos, and events from FDEE.</p>
+            <div className="community-modal__wordmark">FDEE</div>
             <form onSubmit={handleSubmit}>
-              <div className="community-modal__checks">
-                <label>
-                  <input type="checkbox" defaultChecked /> FDEE
-                </label>
-                <label>
-                  <input type="checkbox" /> L/AB
-                </label>
-              </div>
-              <div className="community-modal__radios">
-                <label>
-                  <input type="radio" name="pref" value="men" /> Men
-                </label>
-                <label>
-                  <input type="radio" name="pref" value="women" /> Women
-                </label>
-                <label>
-                  <input type="radio" name="pref" value="kids" /> Kids
-                </label>
-              </div>
               <input
                 type="email"
                 className="community-modal__input"
@@ -502,15 +324,7 @@ export function CommunityModal({ isOpen, onClose }) {
                 onChange={(e) => setEmail(e.target.value)}
                 required
               />
-              <label className="community-modal__consent">
-                <input type="checkbox" required />
-                <span>
-                  *By signing up you agree to receive FDEE marketing communications.
-                </span>
-              </label>
-              <button type="submit" className="ow-cta community-modal__submit">
-                JOIN THE COMMUNITY
-              </button>
+              <button type="submit" className="ow-cta community-modal__submit">JOIN THE COMMUNITY</button>
             </form>
             {submittedMsg && <p>{submittedMsg}</p>}
           </div>

@@ -918,14 +918,14 @@ ul {
 }
 .hero-full__bottom-ctas .ow-cta:nth-child(2) { animation-delay: 0.08s; }
 
-.product-carousel-section.is-visible .product-card {
+.js .product-carousel-section.is-visible .product-card {
   animation: cardFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
-.product-carousel-section.is-visible .product-card:nth-child(2) { animation-delay: 0.05s; }
-.product-carousel-section.is-visible .product-card:nth-child(3) { animation-delay: 0.1s; }
-.product-carousel-section.is-visible .product-card:nth-child(4) { animation-delay: 0.15s; }
-.product-carousel-section.is-visible .product-card:nth-child(5) { animation-delay: 0.2s; }
-.product-carousel-section.is-visible .product-card:nth-child(6) { animation-delay: 0.25s; }
+.js .product-carousel-section.is-visible .product-card:nth-child(2) { animation-delay: 0.05s; }
+.js .product-carousel-section.is-visible .product-card:nth-child(3) { animation-delay: 0.1s; }
+.js .product-carousel-section.is-visible .product-card:nth-child(4) { animation-delay: 0.15s; }
+.js .product-carousel-section.is-visible .product-card:nth-child(5) { animation-delay: 0.2s; }
+.js .product-carousel-section.is-visible .product-card:nth-child(6) { animation-delay: 0.25s; }
 
 @keyframes cardFadeUp {
   from { opacity: 0; transform: translateY(18px); }
@@ -937,16 +937,10 @@ ul {
   transform: translateY(-2px);
 }
 
-.reveal-on-scroll {
-  opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: opacity, transform;
-}
-
+.reveal-on-scroll,
 .reveal-on-scroll.is-visible {
-  opacity: 1;
-  transform: translateY(0);
+  opacity: 1 !important;
+  transform: none !important;
 }
 
 .page-main > .reveal-on-scroll:nth-child(2) { transition-delay: 0.03s; }

@@ -158,6 +158,8 @@ export default function App() {
   // Scroll to top on route change
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' });
+    // safety: ensure body scroll is not stuck after route changes
+    document.body.style.overflow = '';
   }, [route.path]);
 
   const toggleWishlist = (productId) => {
@@ -250,6 +252,10 @@ export default function App() {
   const page = useMemo(() => route.path.replace(/^\/+/, '') || '/', [route]);
   const isHome = page === '/' || page === '' || page === '/home';
 
+
+  useEffect(() => {
+    document.body.style.overflow = '';
+  }, [route.path]);
   return (
     <>
       <Header
